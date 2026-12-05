@@ -1,0 +1,2425 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantumverse Academy - Next-Gen Interactive Quantum Portal</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Cairo for Arabic, Caveat for handwritten notes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cosmicBg: '#090d16',
+                        cosmicCard: 'rgba(15, 23, 42, 0.75)',
+                        cosmicBorder: 'rgba(139, 92, 246, 0.25)',
+                        cyanGlow: '#0ea5e9',
+                        violetGlow: '#8b5cf6',
+                        roseGlow: '#f43f5e',
+                        amberGlow: '#f59e0b',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Cairo', 'sans-serif'],
+                        hand: ['Caveat', 'cursive'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at 50% 20%, #1e1b4b 0%, #0f172a 45%, #090d16 100%);
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.4s ease, color 0.4s ease;
+        }
+        body.light-mode {
+            background: radial-gradient(circle at 50% 20%, #e0e7ff 0%, #f1f5f9 50%, #e2e8f0 100%);
+            color: #0f172a;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            box-shadow: 0 10px 30px -5px rgba(14, 165, 233, 0.15), 0 0 20px rgba(139, 92, 246, 0.1);
+            transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        body.light-mode .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(99, 102, 241, 0.08);
+        }
+        .glass-card-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 27, 75, 0.85);
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 20px 40px -10px rgba(14, 165, 233, 0.3), 0 0 25px rgba(139, 92, 246, 0.25);
+        }
+        body.light-mode .glass-card-hover:hover {
+            background: rgba(255, 255, 255, 0.98);
+            border-color: rgba(14, 165, 233, 0.6);
+            box-shadow: 0 15px 35px -5px rgba(14, 165, 233, 0.2);
+        }
+        body.light-mode .text-white { color: #0f172a !important; }
+        body.light-mode .bg-gradient-to-r.text-white,
+        body.light-mode .bg-cyan-600.text-white,
+        body.light-mode .bg-violet-600.text-white,
+        body.light-mode .bg-pink-600.text-white,
+        body.light-mode .bg-amber-600.text-white,
+        body.light-mode .bg-emerald-600.text-white { color: #ffffff !important; }
+        body.light-mode .bg-amber-400.text-slate-950,
+        body.light-mode .bg-amber-500.text-slate-950 { color: #0f172a !important; }
+        body.light-mode .text-slate-300 { color: #334155 !important; }
+        body.light-mode .text-slate-400 { color: #475569 !important; }
+        body.light-mode .text-slate-200 { color: #1e293b !important; }
+        body.light-mode .bg-slate-900,
+        body.light-mode .bg-slate-900\/80,
+        body.light-mode .bg-slate-900\/90 { background-color: rgba(241, 245, 249, 0.95) !important; border-color: #cbd5e1 !important; }
+        body.light-mode .bg-slate-950,
+        body.light-mode .bg-slate-950\/90 { background-color: #f8fafc !important; border-color: #cbd5e1 !important; }
+        body.light-mode .bg-slate-800 { background-color: #e2e8f0 !important; color: #1e293b !important; }
+        body.light-mode .border-slate-800 { border-color: #cbd5e1 !important; }
+        body.light-mode .divide-slate-800 > :not([hidden]) ~ :not([hidden]) { border-color: #cbd5e1 !important; }
+        body.light-mode .text-cyan-300, body.light-mode .text-cyan-400 { color: #0284c7 !important; }
+        body.light-mode .text-amber-300, body.light-mode .text-amber-400 { color: #d97706 !important; }
+        body.light-mode .text-pink-300, body.light-mode .text-pink-400 { color: #db2777 !important; }
+        body.light-mode .text-emerald-400 { color: #059669 !important; }
+        body.light-mode .text-violet-400 { color: #7c3aed !important; }
+        body.light-mode .bg-cyan-950, body.light-mode .bg-cyan-950\/80, body.light-mode .bg-cyan-950\/60 { background-color: #e0f2fe !important; }
+        body.light-mode .bg-pink-950, body.light-mode .bg-pink-950\/80, body.light-mode .bg-pink-950\/60 { background-color: #fce7f3 !important; }
+        body.light-mode .bg-amber-950, body.light-mode .bg-amber-950\/80, body.light-mode .bg-amber-950\/40 { background-color: #fef3c7 !important; }
+        body.light-mode .bg-emerald-950 { background-color: #d1fae5 !important; }
+        body.light-mode .bg-violet-950, body.light-mode .bg-violet-950\/80 { background-color: #ede9fe !important; }
+
+        .sticky-note {
+            font-family: 'Caveat', 'Cairo', cursive, sans-serif;
+            background: linear-gradient(135deg, #fef08a 0%, #fef3c7 100%);
+            color: #713f12 !important;
+            border-radius: 4px 4px 20px 4px;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3), inset -2px -2px 10px rgba(0,0,0,0.05);
+            transform: rotate(-1.5deg);
+            transition: transform 0.2s ease;
+        }
+        .arabic-mode .sticky-note { font-family: 'Cairo', sans-serif; transform: rotate(1.5deg); }
+        .sticky-note:hover { transform: rotate(0deg) scale(1.02); }
+
+        #bgCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .arabic-mode { direction: rtl; font-family: 'Cairo', 'Inter', system-ui, sans-serif; }
+        .arabic-mode .nav-btn i,
+        .arabic-mode button i.mr-1,
+        .arabic-mode button i.mr-2,
+        .arabic-mode span i.mr-1 { margin-right: 0 !important; margin-left: 0.375rem !important; }
+        .arabic-mode button i.ml-1,
+        .arabic-mode button i.ml-2,
+        .arabic-mode span i.ml-1 { margin-left: 0 !important; margin-right: 0.375rem !important; }
+        .arabic-mode .fa-arrow-right { transform: scaleX(-1); }
+        .arabic-mode .fa-chevron-left { transform: scaleX(-1); }
+        .arabic-mode .text-left { text-align: right; }
+        .arabic-mode table th, .arabic-mode table td { text-align: right; }
+        .arabic-mode .ml-auto { margin-left: 0 !important; margin-right: auto !important; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090d16; }
+        body.light-mode ::-webkit-scrollbar-track { background: #e2e8f0; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b5cf6; }
+    </style>
+</head>
+<body class="relative flex flex-col min-h-screen">
+
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- TOAST NOTIFICATION BANNER -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-[100] hidden max-w-sm glass-card border border-cyan-500/50 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-cyan-400 text-lg"></i>
+        <span id="toastMessage" class="text-xs font-bold text-white leading-snug">Notification</span>
+    </div>
+
+    <!-- MAIN WRAPPER -->
+    <div class="relative z-10 flex flex-col min-h-screen">
+
+        <!-- NAVIGATION BAR -->
+        <header class="sticky top-0 z-40 glass-card border-b border-violet-500/20 px-4 lg:px-6 py-3">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+
+                <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchSection('dashboard')">
+                    <div class="relative w-11 h-11 flex items-center justify-center">
+                        <svg class="w-11 h-11 filter drop-shadow-[0_0_10px_rgba(56,189,248,0.6)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="50" cy="55" rx="44" ry="16" fill="url(#diskGrad)" transform="rotate(-15 50 55)"/>
+                            <ellipse cx="50" cy="55" rx="28" ry="8" fill="#090d16" transform="rotate(-15 50 55)"/>
+                            <circle cx="50" cy="52" r="15" fill="#030712" stroke="#38bdf8" stroke-width="2.5"/>
+                            <path d="M50 18 L80 32 L50 46 L20 32 Z" fill="url(#capGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+                            <path d="M34 40 L34 52 C34 56 66 56 66 52 L66 40" fill="none" stroke="#8b5cf6" stroke-width="2.5"/>
+                            <path d="M74 35 L74 58 C74 58 72 62 70 62" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="70" cy="63" r="2.5" fill="#f43f5e"/>
+                            <defs>
+                                <linearGradient id="diskGrad" x1="0" y1="0" x2="100" y2="100">
+                                    <stop offset="0%" stop-color="#38bdf8" />
+                                    <stop offset="50%" stop-color="#8b5cf6" />
+                                    <stop offset="100%" stop-color="#f43f5e" />
+                                </linearGradient>
+                                <linearGradient id="capGrad" x1="20" y1="18" x2="80" y2="46">
+                                    <stop offset="0%" stop-color="#1e1b4b" />
+                                    <stop offset="100%" stop-color="#0f172a" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-black tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-500">
+                            QUANTUMVERSE
+                        </h1>
+                        <span class="text-[10px] tracking-widest text-cyan-400 font-bold uppercase block -mt-1">
+                            Academy
+                        </span>
+                    </div>
+                </div>
+
+                <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+                    <button onclick="switchSection('dashboard')" class="nav-btn px-2.5 py-2 rounded-xl text-slate-300 hover:bg-violet-600/20 hover:text-cyan-400 transition whitespace-nowrap">
+                        <i class="fa-solid fa-compass mr-1 text-cyan-400"></i><span data-i18n="navDashboard">Explore</span>
+                    </button>
+                    <button onclick="switchSection('topic1')" class="nav-btn px-2.5 py-2 rounded-xl text-slate-300 hover:bg-violet-600/20 hover:text-cyan-400 transition whitespace-nowrap">
+                        <i class="fa-solid fa-atom mr-1 text-cyan-400"></i><span data-i18n="navQubit">Bit vs Qubit</span>
+                    </button>
+                    <button onclick="switchSection('topic2')" class="nav-btn px-2.5 py-2 rounded-xl text-slate-300 hover:bg-violet-600/20 hover:text-pink-400 transition whitespace-nowrap">
+                        <i class="fa-solid fa-link mr-1 text-pink-400"></i><span data-i18n="navEntanglement">Entanglement</span>
+                    </button>
+                    <button onclick="switchSection('topic3')" class="nav-btn px-2.5 py-2 rounded-xl text-slate-300 hover:bg-violet-600/20 hover:text-amber-400 transition whitespace-nowrap">
+                        <i class="fa-solid fa-wave-square mr-1 text-amber-400"></i><span data-i18n="navSuperposition">Superposition</span>
+                    </button>
+                    <button onclick="switchSection('topic4')" class="nav-btn px-2.5 py-2 rounded-xl text-slate-300 hover:bg-violet-600/20 hover:text-emerald-400 transition whitespace-nowrap">
+                        <i class="fa-solid fa-diagram-project mr-1 text-emerald-400"></i><span data-i18n="navGates">Gates</span>
+                    </button>
+                    <button onclick="switchSection('progress')" class="nav-btn px-2.5 py-2 rounded-xl text-slate-300 hover:bg-violet-600/20 hover:text-indigo-400 transition whitespace-nowrap">
+                        <i class="fa-solid fa-chart-line mr-1 text-indigo-400"></i><span data-i18n="navProgress">My Progress</span>
+                    </button>
+                    <button onclick="switchSection('leaderboard')" class="nav-btn px-2.5 py-2 rounded-xl text-slate-300 hover:bg-violet-600/20 hover:text-amber-300 transition whitespace-nowrap">
+                        <i class="fa-solid fa-trophy mr-1 text-amber-400"></i><span data-i18n="navLeaderboard">Leaderboard</span>
+                    </button>
+                    <button onclick="switchSection('exam')" class="nav-btn px-3 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-pink-600 text-white font-bold shadow-lg hover:brightness-125 transition whitespace-nowrap">
+                        <i class="fa-solid fa-graduation-cap mr-1"></i><span data-i18n="navExam">Final Exam</span>
+                    </button>
+                    <!-- Hidden by default; revealed only for Super Admin or authorized extra admins -->
+                    <button id="navAdminBtn" onclick="openAdminSection()" class="nav-btn hidden px-2.5 py-2 rounded-xl bg-slate-800 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-950 transition font-bold whitespace-nowrap">
+                        <i class="fa-solid fa-user-shield mr-1"></i><span data-i18n="navAdmin">Admin</span>
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="switchSection('progress')" class="xl:hidden px-2.5 py-1.5 rounded-xl border border-indigo-500/40 bg-slate-900/80 text-indigo-400 text-xs font-extrabold hover:bg-indigo-500/20 transition flex items-center gap-1" title="My Progress">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span class="hidden sm:inline" data-i18n="navProgress">My Progress</span>
+                    </button>
+
+                    <button id="themeToggleBtn" onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl border border-amber-500/40 bg-slate-900/80 text-amber-400 text-xs font-extrabold hover:bg-amber-500/20 transition flex items-center gap-1.5 shadow-sm" title="Switch Theme">
+                        <i id="themeIcon" class="fa-solid fa-sun text-amber-400"></i>
+                        <span id="themeLabel" class="hidden sm:inline" data-i18n="themeLight">Light</span>
+                    </button>
+
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-xl border border-cyan-500/40 bg-slate-900/80 text-cyan-300 text-xs font-extrabold hover:bg-cyan-500/20 transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-globe text-cyan-400"></i>
+                        <span id="currentLangLabel">EN</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 bg-slate-900/80 px-3 py-1.5 rounded-xl border border-violet-500/30">
+                        <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-amber-400 to-violet-600 flex items-center justify-center font-bold text-xs text-white shadow" id="userAvatar">
+                            QS
+                        </div>
+                        <div class="hidden md:block text-left text-xs">
+                            <div class="font-bold text-slate-200" id="userNameNav">Quantum Scholar</div>
+                            <div class="flex items-center gap-2 text-[10px]">
+                                <span class="text-amber-400 font-extrabold"><i class="fa-solid fa-bolt text-xs"></i> <span id="userXPNav">0</span> XP</span>
+                                <span id="cloudSyncBadge" class="text-slate-400 font-bold">Guest</span>
+                            </div>
+                        </div>
+                        <button onclick="openModal('loginModal')" class="text-slate-400 hover:text-cyan-400" title="Account / Login">
+                            <i class="fa-solid fa-right-to-bracket text-sm"></i>
+                        </button>
+                        <button id="logoutBtn" onclick="logoutFirebaseUser()" class="hidden text-slate-400 hover:text-rose-400" title="Sign Out">
+                            <i class="fa-solid fa-right-from-bracket text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT CONTAINER -->
+        <main class="flex-grow max-w-7xl w-full mx-auto p-4 lg:p-8 space-y-8">
+
+            <!-- ACCESS LOCK BANNER FOR UNACTIVATED STUDENTS -->
+            <div id="accessLockBanner" class="glass-card border border-rose-500/40 bg-rose-950/20 rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-950 border border-rose-500/40 text-rose-400 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm font-black text-white" data-i18n="lockBannerTitle">Courses, Exam & Certificate Locked</div>
+                        <div class="text-xs text-slate-300" data-i18n="lockBannerDesc">Transfer 20 EGP via Vodafone Cash to 01008890631 and submit your transfer details to unlock full access.</div>
+                    </div>
+                </div>
+                <button onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white text-xs font-extrabold shadow hover:brightness-110 transition whitespace-nowrap">
+                    <i class="fa-solid fa-mobile-screen-button mr-1"></i>
+                    <span data-i18n="btnPayVodafone">Pay 20 EGP (Vodafone Cash)</span>
+                </button>
+            </div>
+
+            <!-- DASHBOARD / HERO SECTION -->
+            <section id="section-dashboard" class="space-y-8">
+                <div class="glass-card rounded-3xl p-6 lg:p-10 relative overflow-hidden border border-violet-500/30">
+                    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 relative z-10">
+                        <div class="max-w-2xl space-y-4">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-cyan-950/80 text-cyan-300 text-xs font-extrabold tracking-wider uppercase border border-cyan-500/40" data-i18n="heroBadge">
+                                Interactive Quantum Physics & Computing
+                            </span>
+                            <h2 class="text-3xl lg:text-5xl font-black text-white leading-tight" data-i18n="heroTitle">
+                                Master Quantum Computing with <span class="bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-violet-400 to-pink-500">Human Intuition</span> & Visual Sims
+                            </h2>
+                            <p class="text-slate-300 text-sm lg:text-base leading-relaxed" data-i18n="heroDescription">
+                                Demystifying qubits, quantum entanglement, superposition wave interference, and logic gate circuit architecture through hands-on visualizers.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-3">
+                                <button onclick="switchSection('topic1')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-extrabold shadow-lg hover:brightness-125 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                                    <span data-i18n="btnStartCourse">Start Interactive Course</span> <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                                <button onclick="switchSection('progress')" class="px-6 py-3 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 font-extrabold hover:bg-indigo-500/30 transition flex items-center gap-2">
+                                    <i class="fa-solid fa-chart-pie"></i><span data-i18n="btnViewProgress">View My Progress</span>
+                                </button>
+                                <button id="btnSubscribeHero" onclick="openPaymentModal()" class="px-6 py-3 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/40 font-extrabold hover:bg-rose-500/30 transition flex items-center gap-2">
+                                    <i class="fa-solid fa-mobile-screen-button"></i>
+                                    <span data-i18n="btnSubscribe">Subscribe Course (20 EGP)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="w-full lg:w-80 shrink-0 p-5 sticky-note shadow-2xl">
+                            <div class="font-bold text-lg mb-1" data-i18n="tutorNoteTitle">✍️ Tutor's Personal Note:</div>
+                            <p class="text-sm leading-relaxed" data-i18n="tutorNoteText">
+                                "Quantum physics isn't magic—it's just probability and wave math! Don't worry if it feels counter-intuitive at first. Play with the Bloch sphere!"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Status Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-violet-950/80 border border-violet-500/40 text-violet-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase font-extrabold tracking-wider" data-i18n="lvlProg">Level Progress</div>
+                            <div class="text-base font-extrabold text-white" id="dashLevel">Level 1: Scholar</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-5 rounded-2xl flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-950/80 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase font-extrabold tracking-wider" data-i18n="expPts">Experience Points</div>
+                            <div class="text-base font-extrabold text-white" id="dashXP">0 / 500 XP</div>
+                        </div>
+                    </div>
+
+                    <div onclick="switchSection('progress')" class="glass-card p-5 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-cyan-400 transition">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase font-extrabold tracking-wider" data-i18n="topMast">Topics Mastered</div>
+                            <div class="text-base font-extrabold text-white" id="dashCompleted">0 of 4 Complete</div>
+                        </div>
+                    </div>
+
+                    <div onclick="switchSection('exam')" class="glass-card p-5 rounded-2xl flex items-center gap-4 cursor-pointer hover:border-pink-400 transition">
+                        <div class="w-12 h-12 rounded-2xl bg-pink-950/80 border border-pink-500/40 text-pink-400 flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase font-extrabold tracking-wider" data-i18n="exmStat">Exam Status</div>
+                            <div class="text-base font-extrabold text-rose-400" id="dashCertStatus" data-i18n="examLocked">Locked (Payment Required)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 CORE LECTURE TOPICS GRID -->
+                <div>
+                    <h3 class="text-2xl font-black text-white mb-6 flex items-center gap-2">
+                        <i class="fa-solid fa-book-open-reader text-cyan-400"></i> <span data-i18n="coreCurriculum">Core Curriculum Topics</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div onclick="switchSection('topic1')" class="glass-card glass-card-hover p-6 rounded-2xl cursor-pointer group border border-violet-500/20">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300 border border-cyan-500/40">Topic 01</span>
+                                <i class="fa-solid fa-atom text-3xl text-cyan-400 group-hover:scale-110 transition"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white group-hover:text-cyan-400 transition mb-2" data-i18n="t1Title">Bit vs Quantum Qubit</h4>
+                            <p class="text-slate-400 text-sm mb-4" data-i18n="t1Desc">Classical binary bits vs quantum superposition states. Explore state vectors and interactive 3D Bloch sphere projections.</p>
+                            <div class="flex items-center justify-between text-xs font-bold text-cyan-400 pt-3 border-t border-slate-800">
+                                <span data-i18n="t1SimName">Bloch Sphere Visualizer</span>
+                                <span>100 XP <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+
+                        <div onclick="switchSection('topic2')" class="glass-card glass-card-hover p-6 rounded-2xl cursor-pointer group border border-violet-500/20">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-950 text-pink-300 border border-pink-500/40">Topic 02</span>
+                                <i class="fa-solid fa-link text-3xl text-pink-400 group-hover:scale-110 transition"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white group-hover:text-pink-400 transition mb-2" data-i18n="t2Title">Quantum Entanglement</h4>
+                            <p class="text-slate-400 text-sm mb-4" data-i18n="t2Desc">Einstein's "Spooky action at a distance", Bell state preparation, and correlated measurement collapse across space.</p>
+                            <div class="flex items-center justify-between text-xs font-bold text-pink-400 pt-3 border-t border-slate-800">
+                                <span data-i18n="t2SimName">Bell State Measurement Lab</span>
+                                <span>100 XP <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+
+                        <div onclick="switchSection('topic3')" class="glass-card glass-card-hover p-6 rounded-2xl cursor-pointer group border border-violet-500/20">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-950 text-amber-300 border border-amber-500/40">Topic 03</span>
+                                <i class="fa-solid fa-wave-square text-3xl text-amber-400 group-hover:scale-110 transition"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white group-hover:text-amber-400 transition mb-2" data-i18n="t3Title">Quantum Superposition</h4>
+                            <p class="text-slate-400 text-sm mb-4" data-i18n="t3Desc">Combining probability amplitudes, constructive & destructive wave interference, and simultaneous multi-state presence.</p>
+                            <div class="flex items-center justify-between text-xs font-bold text-amber-400 pt-3 border-t border-slate-800">
+                                <span data-i18n="t3SimName">Superposition Amplitude Lab</span>
+                                <span>100 XP <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+
+                        <div onclick="switchSection('topic4')" class="glass-card glass-card-hover p-6 rounded-2xl cursor-pointer group border border-violet-500/20">
+                            <div class="flex justify-between items-start mb-4">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/40">Topic 04</span>
+                                <i class="fa-solid fa-diagram-project text-3xl text-emerald-400 group-hover:scale-110 transition"></i>
+                            </div>
+                            <h4 class="text-xl font-bold text-white group-hover:text-emerald-400 transition mb-2" data-i18n="t4Title">Quantum Gates & Circuits</h4>
+                            <p class="text-slate-400 text-sm mb-4" data-i18n="t4Desc">Hadamard (H), Pauli-X, Pauli-Z, and CNOT operations. Build custom quantum circuits and evaluate state transformations.</p>
+                            <div class="flex items-center justify-between text-xs font-bold text-emerald-400 pt-3 border-t border-slate-800">
+                                <span data-i18n="t4SimName">Interactive Circuit Composer</span>
+                                <span>100 XP <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EXTRA FIRESTORE LESSONS FOR ACTIVATED STUDENTS -->
+                <div id="extraLessonsSection" class="space-y-4">
+                    <h3 class="text-2xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-sparkles text-violet-400"></i> <span data-i18n="extraLessonsTitle">Additional Academy Lessons</span>
+                    </h3>
+                    <div id="extraLessonsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="glass-card p-6 rounded-2xl border border-slate-800 text-sm text-slate-400 italic" data-i18n="extraLessonsEmpty">
+                            No additional lessons published yet.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MY PROGRESS SECTION -->
+            <section id="section-progress" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400" data-i18n="progSubHeader">Analytics & Achievements</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="progHeader">My Course Progress & Exam Results</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="glass-card p-6 lg:p-8 rounded-3xl border border-indigo-500/30 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-black text-white" data-i18n="progOverallTitle">Overall Academy Completion</h3>
+                            <p class="text-xs text-slate-400" data-i18n="progOverallDesc">Calculated based on completed course lessons, checkpoints, and the final exam.</p>
+                        </div>
+                        <div class="text-3xl font-black text-cyan-400" id="overallProgressPercent">0%</div>
+                    </div>
+                    <div class="w-full h-4 bg-slate-900 rounded-full overflow-hidden border border-slate-800 p-0.5">
+                        <div id="overallProgressBar" class="h-full bg-gradient-to-r from-cyan-500 via-violet-500 to-pink-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 text-center">
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                            <div class="text-xs text-slate-400" data-i18n="progTotalXP">Total XP</div>
+                            <div class="text-lg font-black text-amber-400" id="progStatXP">0 XP</div>
+                        </div>
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                            <div class="text-xs text-slate-400" data-i18n="progCoursesDone">Courses Completed</div>
+                            <div class="text-lg font-black text-emerald-400" id="progStatCourses">0 / 4</div>
+                        </div>
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                            <div class="text-xs text-slate-400" data-i18n="progBestExam">Best Exam Score</div>
+                            <div class="text-lg font-black text-violet-400" id="progStatBestScore">--</div>
+                        </div>
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                            <div class="text-xs text-slate-400" data-i18n="progCertStatus">Certificate</div>
+                            <div class="text-lg font-black text-pink-400" id="progStatCert">Locked</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3 class="text-xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bars-progress text-cyan-400"></i> <span data-i18n="progCourseBreakdown">Course-by-Course Breakdown</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="courseProgressGrid"></div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-4 border border-violet-500/30">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xl font-black text-white flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature text-violet-400"></i> <span data-i18n="progExamHistoryTitle">Final Exam Attempts & Results</span>
+                        </h3>
+                        <button onclick="switchSection('exam')" class="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold shadow">
+                            <i class="fa-solid fa-pen-to-square mr-1"></i> <span data-i18n="btnTakeExam">Take Exam</span>
+                        </button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-xs text-slate-400 uppercase border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3" data-i18n="thAttempt">Attempt</th>
+                                    <th class="p-3" data-i18n="thDate">Date</th>
+                                    <th class="p-3" data-i18n="thScore">Score</th>
+                                    <th class="p-3" data-i18n="thResult">Result</th>
+                                    <th class="p-3" data-i18n="thAction">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 font-semibold" id="examHistoryTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 1 -->
+            <section id="section-topic1" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">Topic 01</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="t1Header">Classical Bit vs. Quantum Qubit</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 text-cyan-400 font-bold text-lg" data-i18n="t1Intuitive">Intuitive Comparison</div>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t1Text1">A classical bit is like a standard light switch: it can strictly be either 0 (OFF) or 1 (ON).</p>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t1Text2">A Qubit is like a spinning coin before it lands. While spinning, it is in a Superposition—a probability mix of both 0 and 1 until measured.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 text-violet-400 font-bold text-lg" data-i18n="t1BlochTitle">The Bloch Sphere</div>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t1BlochText1">Physical qubits are engineered from electron spins or photon polarizations.</p>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t1BlochText2">We represent qubit states visually on the Bloch Sphere: North Pole represents |0⟩, South Pole represents |1⟩, and equator represents equal superposition.</p>
+                    </div>
+                    <div class="sticky-note p-6 rounded-2xl space-y-3">
+                        <div class="font-bold text-2xl" data-i18n="t1NoteTitle">📝 Quick Handwritten Note:</div>
+                        <p class="text-lg leading-relaxed" data-i18n="t1NoteText">"Remember! Measurement collapses wavefunction probabilities into a single definite state (|0⟩ or |1⟩). You can't observe superposition directly without locking it down!"</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-6 border border-cyan-500/30">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-cyan-400"></i> <span data-i18n="t1SimTitle">Interactive 3D Bloch Sphere Simulator</span>
+                            </h3>
+                            <p class="text-xs text-slate-400" data-i18n="t1SimDesc">Rotate theta (θ) and phi (φ) angles to see the state vector change in real time.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="setQubitPreset('zero')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold text-slate-300">State |0⟩</button>
+                            <button onclick="setQubitPreset('one')" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold text-slate-300">State |1⟩</button>
+                            <button onclick="setQubitPreset('super')" class="text-xs px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold shadow">Superposition |+⟩</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 flex flex-col items-center justify-center relative bg-slate-950/90 rounded-2xl p-4 min-h-[320px] shadow-inner border border-slate-800">
+                            <canvas id="blochCanvas" width="360" height="320" class="max-w-full"></canvas>
+                        </div>
+                        <div class="lg:col-span-5 space-y-6">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-slate-300" data-i18n="lblTheta">Theta Angle (θ): Polar Tilt</span>
+                                    <span id="thetaVal" class="text-cyan-400 font-bold">90°</span>
+                                </div>
+                                <input type="range" id="thetaSlider" min="0" max="180" value="90" oninput="updateBlochState()" class="w-full accent-cyan-500 cursor-pointer">
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold mb-1">
+                                    <span class="text-slate-300" data-i18n="lblPhi">Phi Angle (φ): Azimuthal Phase</span>
+                                    <span id="phiVal" class="text-pink-400 font-bold">0°</span>
+                                </div>
+                                <input type="range" id="phiSlider" min="0" max="360" value="0" oninput="updateBlochState()" class="w-full accent-pink-500 cursor-pointer">
+                            </div>
+                            <div class="space-y-3 bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="lblProbDist">Probability Outcome Distribution</div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="font-bold text-cyan-400">Probability |0⟩:</span>
+                                        <span id="prob0Text" class="text-cyan-400 font-bold">50%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="prob0Bar" class="h-full bg-cyan-500 transition-all duration-150" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-xs font-mono mb-1">
+                                        <span class="font-bold text-purple-400">Probability |1⟩:</span>
+                                        <span id="prob1Text" class="text-purple-400 font-bold">50%</span>
+                                    </div>
+                                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                                        <div id="prob1Bar" class="h-full bg-violet-600 transition-all duration-150" style="width: 50%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="measureQubit()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-violet-600 to-pink-600 font-bold text-white shadow-lg hover:brightness-125 transition">
+                                <i class="fa-solid fa-bolt mr-2"></i> <span data-i18n="btnMeasure">Measure Qubit (Collapse Wavefunction)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl border border-violet-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-cyan-400"></i> <span data-i18n="t1QuizTitle">Topic 1 Checkpoint (+25 XP)</span>
+                    </h3>
+                    <div id="quiz-t1-container" class="space-y-4">
+                        <p class="text-sm font-semibold text-slate-200" data-i18n="t1QuizQ">What happens when a qubit in equal superposition is physically measured?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkQuiz('t1', 0, false)" class="quiz-opt-t1 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-violet-500 transition" data-i18n="t1OptA">A. It remains in superposition permanently while storing dual values.</button>
+                            <button onclick="checkQuiz('t1', 1, true)" class="quiz-opt-t1 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-violet-500 transition" data-i18n="t1OptB">B. Its wavefunction collapses into either definite state |0⟩ or |1⟩.</button>
+                            <button onclick="checkQuiz('t1', 2, false)" class="quiz-opt-t1 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-violet-500 transition" data-i18n="t1OptC">C. It transforms directly into a classical byte.</button>
+                            <button onclick="checkQuiz('t1', 3, false)" class="quiz-opt-t1 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-violet-500 transition" data-i18n="t1OptD">D. It multiplies into two separate qubits.</button>
+                        </div>
+                        <div id="quiz-t1-feedback" class="hidden text-sm font-bold pt-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 2 -->
+            <section id="section-topic2" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-pink-400">Topic 02</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="t2Header">Quantum Entanglement</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 text-pink-400 font-bold text-lg" data-i18n="t2CorrTitle">Correlated States</div>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t2CorrText">When two qubits become entangled, their physical properties become inextricably linked regardless of distance.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 text-cyan-400 font-bold text-lg" data-i18n="t2BellTitle">Bell Pairs</div>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t2BellText">In a standard Bell State |Φ⁺⟩, measuring Qubit A immediately reveals the outcome for Qubit B across lightyears.</p>
+                    </div>
+                    <div class="sticky-note p-6 rounded-2xl space-y-3">
+                        <div class="font-bold text-2xl" data-i18n="t2NoteTitle">💡 Physics Note:</div>
+                        <p class="text-lg leading-relaxed" data-i18n="t2NoteText">"Einstein famously called this 'Spooky action at a distance' because he couldn't believe state collapse happens instantaneously!"</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-6 border border-pink-500/30">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-pink-400"></i> <span data-i18n="t2SimTitle">Bell State Entanglement Lab</span>
+                            </h3>
+                            <p class="text-xs text-slate-400" data-i18n="t2SimDesc">Generate an entangled photon pair and observe correlated measurement outcomes.</p>
+                        </div>
+                        <button onclick="generateBellPair()" class="px-4 py-2 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-xs shadow">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> <span data-i18n="btnGenPair">Generate New Entangled Pair</span>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-4">
+                        <div class="glass-card p-6 rounded-2xl text-center space-y-4 border border-cyan-500/30">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-950 text-cyan-300" data-i18n="stationAlice">Alice (Earth Lab)</span>
+                            <div class="w-24 h-24 mx-auto rounded-full bg-cyan-950/60 border-4 border-cyan-400 flex items-center justify-center text-3xl font-extrabold text-cyan-300 shadow-md" id="aliceQubitDisplay">|?⟩</div>
+                            <button id="aliceBtn" onclick="measureEntangled('alice')" class="px-4 py-2.5 bg-cyan-600 hover:bg-cyan-700 text-white font-bold rounded-xl text-sm w-full shadow" data-i18n="btnMeasureA">Measure Qubit A</button>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl text-center space-y-4 border border-pink-500/30">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-pink-950 text-pink-300" data-i18n="stationBob">Bob (Mars Base)</span>
+                            <div class="w-24 h-24 mx-auto rounded-full bg-pink-950/60 border-4 border-pink-400 flex items-center justify-center text-3xl font-extrabold text-pink-300 shadow-md" id="bobQubitDisplay">|?⟩</div>
+                            <button id="bobBtn" onclick="measureEntangled('bob')" class="px-4 py-2.5 bg-pink-600 hover:bg-pink-700 text-white font-bold rounded-xl text-sm w-full shadow" data-i18n="btnMeasureB">Measure Qubit B</button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-center text-sm font-mono text-cyan-300 font-bold" id="entangleStatus" data-i18n="entangleStatusDefault">
+                        Status: Pair entangled in Bell State |Φ⁺⟩. Awaiting measurement...
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl border border-pink-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-pink-400"></i> <span data-i18n="t2QuizTitle">Topic 2 Checkpoint (+25 XP)</span>
+                    </h3>
+                    <div id="quiz-t2-container" class="space-y-4">
+                        <p class="text-sm font-semibold text-slate-200" data-i18n="t2QuizQ">Can quantum entanglement be used to send faster-than-light secret classical text messages?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkQuiz('t2', 0, false)" class="quiz-opt-t2 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-pink-500 transition" data-i18n="t2OptA">A. Yes, messages travel instantaneously through space without delay.</button>
+                            <button onclick="checkQuiz('t2', 1, true)" class="quiz-opt-t2 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-pink-500 transition" data-i18n="t2OptB">B. No, individual measurement outcomes are random without classical verification channels.</button>
+                            <button onclick="checkQuiz('t2', 2, false)" class="quiz-opt-t2 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-pink-500 transition" data-i18n="t2OptC">C. Only if the qubits are kept in liquid nitrogen.</button>
+                            <button onclick="checkQuiz('t2', 3, false)" class="quiz-opt-t2 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-pink-500 transition" data-i18n="t2OptD">D. Yes, but only between Earth and Mars.</button>
+                        </div>
+                        <div id="quiz-t2-feedback" class="hidden text-sm font-bold pt-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 3 -->
+            <section id="section-topic3" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Topic 03</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="t3Header">Quantum Superposition</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 text-amber-400 font-bold text-lg" data-i18n="t3SimulTitle">Simultaneous States</div>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t3SimulText">Superposition allows a quantum system to exist as a linear combination of multiple foundational states (|0⟩ and |1⟩) simultaneously until observed.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-2xl space-y-3">
+                        <div class="flex items-center gap-2 text-cyan-400 font-bold text-lg" data-i18n="t3ProbTitle">Probability Amplitudes</div>
+                        <p class="text-slate-300 text-sm leading-relaxed" data-i18n="t3ProbText">|ψ⟩ = α|0⟩ + β|1⟩, where |α|² + |β|² = 1. The squared magnitudes dictate the measurement probabilities.</p>
+                    </div>
+                    <div class="sticky-note p-6 rounded-2xl space-y-3">
+                        <div class="font-bold text-2xl" data-i18n="t3NoteTitle">💡 Intuition Note:</div>
+                        <p class="text-lg leading-relaxed" data-i18n="t3NoteText">"Think of Superposition like musical chord notes playing together before a microphone records a single definitive frequency!"</p>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-6 border border-amber-500/30">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-sliders text-amber-400"></i> <span data-i18n="t3SimTitle">Interactive Superposition Wave Mixer</span>
+                            </h3>
+                            <p class="text-xs text-slate-400" data-i18n="t3SimDesc">Adjust the mixing phase angle to observe constructive and destructive wave interference.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="bg-slate-950 rounded-2xl p-4 shadow-inner border border-slate-800">
+                            <canvas id="waveCanvas" width="800" height="200" class="w-full h-48"></canvas>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                            <div>
+                                <label class="text-xs font-bold text-slate-300 flex justify-between mb-1">
+                                    <span data-i18n="lblPhaseShift">Superposition Phase Shift (θ):</span>
+                                    <span id="noiseValText" class="text-amber-400 font-bold">0° (Constructive)</span>
+                                </label>
+                                <input type="range" id="noiseSlider" min="0" max="360" value="0" oninput="updateCoherenceSim()" class="w-full accent-amber-500 cursor-pointer">
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <div>
+                                    <span class="text-slate-400 block" data-i18n="lblInterferenceType">Interference Type:</span>
+                                    <span id="coherenceStatusText" class="text-emerald-400 font-bold text-base">Constructive Interference</span>
+                                </div>
+                                <button onclick="resetCoherence()" class="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow" data-i18n="btnResetPhase">Reset Phase</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl border border-amber-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-amber-400"></i> <span data-i18n="t3QuizTitle">Topic 3 Checkpoint (+25 XP)</span>
+                    </h3>
+                    <div id="quiz-t3-container" class="space-y-4">
+                        <p class="text-sm font-semibold text-slate-200" data-i18n="t3QuizQ">In a quantum superposition state |ψ⟩ = α|0⟩ + β|1⟩, what must the sum of squared probabilities |α|² + |β|² always equal?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkQuiz('t3', 0, true)" class="quiz-opt-t3 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-amber-500 transition" data-i18n="t3OptA">A. Exactly 1 (total probability sums to 100%).</button>
+                            <button onclick="checkQuiz('t3', 1, false)" class="quiz-opt-t3 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-amber-500 transition" data-i18n="t3OptB">B. Exactly 2 (representing dual states).</button>
+                            <button onclick="checkQuiz('t3', 2, false)" class="quiz-opt-t3 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-amber-500 transition" data-i18n="t3OptC">C. Zero, because probabilities cancel out.</button>
+                            <button onclick="checkQuiz('t3', 3, false)" class="quiz-opt-t3 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-amber-500 transition" data-i18n="t3OptD">D. Infinity due to multi-verse states.</button>
+                        </div>
+                        <div id="quiz-t3-feedback" class="hidden text-sm font-bold pt-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 4 -->
+            <section id="section-topic4" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">Topic 04</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="t4Header">Quantum Gates & Circuit Architecture</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card p-4 rounded-xl border-l-4 border-cyan-500">
+                        <div class="font-bold text-white" data-i18n="hGateTitle">Hadamard Gate (H)</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="hGateDesc">Puts basis states |0⟩ or |1⟩ into equal superposition.</div>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl border-l-4 border-violet-500">
+                        <div class="font-bold text-white" data-i18n="xGateTitle">Pauli-X Gate (NOT)</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="xGateDesc">Bit flip operation: converts |0⟩ to |1⟩ and vice versa.</div>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl border-l-4 border-amber-500">
+                        <div class="font-bold text-white" data-i18n="zGateTitle">Pauli-Z Gate</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="zGateDesc">Phase flip operation: flips the phase sign of state |1⟩.</div>
+                    </div>
+                    <div class="glass-card p-4 rounded-xl border-l-4 border-emerald-500">
+                        <div class="font-bold text-white" data-i18n="cnotGateTitle">CNOT Gate</div>
+                        <div class="text-xs text-slate-400 mt-1" data-i18n="cnotGateDesc">2-Qubit controlled gate used to create entanglement.</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-3xl space-y-6 border border-emerald-500/30">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-emerald-400"></i> <span data-i18n="t4SimTitle">Quantum Circuit Builder</span>
+                            </h3>
+                            <p class="text-xs text-slate-400" data-i18n="t4SimDesc">Click gate buttons below to attach them sequentially to Qubit wire 0.</p>
+                        </div>
+                        <button onclick="clearCircuit()" class="px-3 py-1.5 rounded-lg bg-rose-950 text-rose-300 hover:bg-rose-900 text-xs font-bold border border-rose-500/30" data-i18n="btnClearWire">Clear Wire</button>
+                    </div>
+
+                    <div class="bg-slate-950 p-6 rounded-2xl space-y-6 border border-slate-800 shadow-inner">
+                        <div class="flex items-center gap-4" dir="ltr">
+                            <span class="font-mono text-cyan-400 font-bold w-16">q[0] |0⟩ —</span>
+                            <div id="circuitWire" class="flex items-center gap-3 flex-grow min-h-[52px] p-2 bg-slate-900/80 rounded-xl border border-dashed border-slate-700 overflow-x-auto">
+                                <span class="text-xs text-slate-500 italic" id="emptyWirePlaceholder" data-i18n="placeholderWire">Click buttons below to append quantum gates...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button onclick="addGateToCircuit('H')" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 font-bold text-white shadow text-sm" data-i18n="btnAddH">+ Add Hadamard [H]</button>
+                        <button onclick="addGateToCircuit('X')" class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 font-bold text-white shadow text-sm" data-i18n="btnAddX">+ Add Pauli-X [X]</button>
+                        <button onclick="addGateToCircuit('Z')" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 font-bold text-white shadow text-sm" data-i18n="btnAddZ">+ Add Pauli-Z [Z]</button>
+                        <button onclick="runCircuitSimulation()" class="ml-auto px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 font-black text-white shadow-md hover:brightness-125" data-i18n="btnExecuteCircuit">
+                            <i class="fa-solid fa-play mr-2"></i> Execute Circuit
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                        <div class="text-xs font-bold uppercase text-slate-400" data-i18n="lblOutVector">Output Quantum Vector</div>
+                        <div id="circuitOutputText" class="font-mono text-emerald-400 text-sm font-bold" data-i18n="circuitDefaultState">Current State: |0⟩</div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl border border-emerald-500/30">
+                    <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-question text-emerald-400"></i> <span data-i18n="t4QuizTitle">Topic 4 Checkpoint (+25 XP)</span>
+                    </h3>
+                    <div id="quiz-t4-container" class="space-y-4">
+                        <p class="text-sm font-semibold text-slate-200" data-i18n="t4QuizQ">Applying a Hadamard (H) gate twice consecutively to state |0⟩ produces which state?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <button onclick="checkQuiz('t4', 0, true)" class="quiz-opt-t4 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-emerald-500 transition" data-i18n="t4OptA">A. Returns back to initial state |0⟩ (Hadamard is its own inverse).</button>
+                            <button onclick="checkQuiz('t4', 1, false)" class="quiz-opt-t4 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-emerald-500 transition" data-i18n="t4OptB">B. Forces a permanent state collapse to |1⟩.</button>
+                            <button onclick="checkQuiz('t4', 2, false)" class="quiz-opt-t4 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-emerald-500 transition" data-i18n="t4OptC">C. Erases the qubit state from memory.</button>
+                            <button onclick="checkQuiz('t4', 3, false)" class="quiz-opt-t4 p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-left text-sm hover:border-emerald-500 transition" data-i18n="t4OptD">D. Creates three entangled qubits.</button>
+                        </div>
+                        <div id="quiz-t4-feedback" class="hidden text-sm font-bold pt-2"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LEADERBOARD -->
+            <section id="section-leaderboard" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Academy Rankings</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="leaderboardHeader">Top Quantum Scholars Leaderboard</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-3xl p-6 border border-amber-500/30">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-xs text-slate-400 uppercase border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3">Rank</th>
+                                    <th class="p-3">Scholar Name</th>
+                                    <th class="p-3">Level</th>
+                                    <th class="p-3">Total XP</th>
+                                    <th class="p-3">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 font-semibold" id="leaderboardTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ADMIN PANEL -->
+            <section id="section-admin" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">Academy Administration</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="adminHeader">Admin Control Panel</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-card p-5 rounded-2xl border border-cyan-500/30">
+                        <div class="text-xs text-slate-400 uppercase font-bold" data-i18n="lblTotalStudents">Total Enrolled Students</div>
+                        <div class="text-2xl font-black text-white mt-1" id="adminStudentCount">0 Students</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-amber-500/30">
+                        <div class="text-xs text-slate-400 uppercase font-bold" data-i18n="lblPendingPayments">Pending Subscriptions</div>
+                        <div class="text-2xl font-black text-amber-400 mt-1" id="adminPendingCount">0 Requests</div>
+                    </div>
+                    <div class="glass-card p-5 rounded-2xl border border-emerald-500/30">
+                        <div class="text-xs text-slate-400 uppercase font-bold" data-i18n="lblRevenue">Total Revenue Generated</div>
+                        <div class="text-2xl font-black text-emerald-400 mt-1" id="adminRevenue">0 EGP</div>
+                    </div>
+                </div>
+
+                <!-- VODAFONE CASH PAYMENT REQUESTS (20 EGP) -->
+                <div class="glass-card p-6 rounded-3xl space-y-4 border border-amber-500/30">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-mobile-screen-button text-amber-400"></i> <span data-i18n="adminPaymentRequests">Vodafone Cash Transfer Requests (20 EGP -> 01008890631)</span>
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-xs text-slate-400 uppercase border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3">Student</th>
+                                    <th class="p-3">Sender Number</th>
+                                    <th class="p-3">Tx ID / Note</th>
+                                    <th class="p-3">Amount</th>
+                                    <th class="p-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800" id="adminPaymentTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- EXTRA ADMINS MANAGEMENT -->
+                <div class="glass-card p-6 rounded-3xl space-y-4 border border-violet-500/30">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-user-shield text-violet-400"></i> <span data-i18n="adminManageAdmins">Manage Extra Admins (Super Admin Fixed)</span>
+                    </h3>
+                    <div class="text-xs text-slate-300 bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                        Super Admin: <span class="font-mono text-amber-400 font-bold">hamoo123123123m@gmail.com</span> (Permanent)
+                    </div>
+                    <form onsubmit="handleAddExtraAdmin(event)" class="flex flex-col sm:flex-row gap-3">
+                        <input type="email" id="extraAdminEmailInput" required placeholder="extra-admin@example.com" class="flex-grow p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-violet-400 focus:outline-none">
+                        <button type="submit" class="px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-xs shadow whitespace-nowrap">
+                            <i class="fa-solid fa-plus mr-1"></i> <span data-i18n="btnAddAdmin">Add Admin</span>
+                        </button>
+                    </form>
+                    <div id="extraAdminsList" class="flex flex-wrap gap-2 pt-1"></div>
+                </div>
+
+                <!-- ADD NEW LESSON TO FIRESTORE -->
+                <div class="glass-card p-6 rounded-3xl space-y-4 border border-emerald-500/30">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-book-medical text-emerald-400"></i> <span data-i18n="adminAddLesson">Publish New Lesson to Firestore</span>
+                    </h3>
+                    <form onsubmit="handleAddNewLesson(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-xs font-bold text-slate-300" data-i18n="lblLessonTitle">Lesson Title</label>
+                                <input type="text" id="lessonTitleInput" required placeholder="e.g., Quantum Teleportation Basics" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-slate-300" data-i18n="lblLessonTag">Tag / Module</label>
+                                <input type="text" id="lessonTagInput" placeholder="Bonus Module" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-emerald-400 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-slate-300" data-i18n="lblLessonContent">Lesson Content</label>
+                            <textarea id="lessonContentInput" rows="3" required placeholder="Write the lesson explanation for activated students..." class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-emerald-400 focus:outline-none"></textarea>
+                        </div>
+                        <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow">
+                            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> <span data-i18n="btnPublishLesson">Save Lesson to Firestore</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- STUDENTS TABLE -->
+                <div class="glass-card p-6 rounded-3xl space-y-4 border border-cyan-500/30">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-user-graduate text-cyan-400"></i> <span data-i18n="adminStudentProgress">Student Watch History & Exam Scores</span>
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm">
+                            <thead class="text-xs text-slate-400 uppercase border-b border-slate-800">
+                                <tr>
+                                    <th class="p-3">Student Name</th>
+                                    <th class="p-3">Email</th>
+                                    <th class="p-3">Phone</th>
+                                    <th class="p-3">Progress</th>
+                                    <th class="p-3">XP Earned</th>
+                                    <th class="p-3">Access Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800" id="adminStudentsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FINAL EXAM -->
+            <section id="section-exam" class="space-y-8 hidden">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-violet-400" data-i18n="examSubHeader">Quantum Mastery Test</span>
+                        <h2 class="text-3xl font-black text-white" data-i18n="examHeader">Quantumverse Academy Certification Exam</h2>
+                    </div>
+                    <button onclick="switchSection('dashboard')" class="text-xs glass-card px-3.5 py-2 rounded-xl hover:bg-slate-800 text-slate-300 font-bold">
+                        <i class="fa-solid fa-chevron-left mr-1"></i> <span data-i18n="btnDashboard">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="glass-card p-8 rounded-3xl space-y-6 max-w-3xl mx-auto border border-violet-500/30 shadow-2xl">
+                    <div id="examPreStart" class="text-center space-y-6 py-6">
+                        <div class="w-20 h-20 mx-auto rounded-full bg-violet-950 border border-violet-500/40 flex items-center justify-center text-4xl text-violet-400 shadow-sm">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white" data-i18n="examReadyTitle">Ready for your Official Quantum Scholar Title?</h3>
+                        <p class="text-slate-300 text-sm max-w-md mx-auto leading-relaxed" data-i18n="examReadyDesc">
+                            The final exam consists of 4 multi-topic questions with 4 distinct choices each and a 3-minute timer. Score 75% or higher to earn your verified certificate!
+                        </p>
+                        <button onclick="startExamTimer()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-violet-600 to-pink-600 font-black text-white shadow-lg hover:brightness-125 transition text-lg" data-i18n="btnBeginExam">
+                            Begin Final Assessment Now
+                        </button>
+                    </div>
+
+                    <div id="examActiveScreen" class="hidden space-y-6">
+                        <div class="flex justify-between items-center bg-slate-900/90 p-4 rounded-xl border border-slate-800">
+                            <span class="text-sm font-bold text-cyan-400" id="examProgressText">Question 1 of 4</span>
+                            <div class="text-rose-400 font-mono font-bold flex items-center gap-2 text-base">
+                                <i class="fa-solid fa-stopwatch"></i> <span id="timerDisplay">03:00</span>
+                            </div>
+                        </div>
+                        <div id="examQuestionContent" class="space-y-4"></div>
+                        <div class="flex justify-between pt-4">
+                            <button onclick="submitExamAnswer()" class="ml-auto px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 font-bold text-white shadow" data-i18n="btnSubmitAnswer">
+                                Submit Answer & Next <i class="fa-solid fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="examResultScreen" class="hidden text-center space-y-6 py-6">
+                        <div id="examResultIcon" class="w-20 h-20 mx-auto rounded-full flex items-center justify-center text-4xl"></div>
+                        <h3 id="examResultTitle" class="text-2xl font-bold text-white"></h3>
+                        <p id="examResultScore" class="text-lg font-mono text-cyan-300 font-bold"></p>
+                        <div id="certActions" class="hidden pt-4 space-y-4">
+                            <button onclick="openCertificateModal()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black shadow-lg hover:brightness-110 transition" data-i18n="btnViewCert">
+                                <i class="fa-solid fa-award mr-2"></i> View & Print Quantum Scholar Certificate
+                            </button>
+                        </div>
+                        <div class="pt-2 flex justify-center gap-4">
+                            <button onclick="resetExamScreen()" class="text-xs text-cyan-400 underline font-bold hover:text-cyan-300" data-i18n="btnRetakeExam">Retake Exam</button>
+                            <button onclick="switchSection('progress')" class="text-xs text-indigo-400 underline font-bold hover:text-indigo-300" data-i18n="btnViewProgress">View My Progress</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="glass-card border-t border-violet-500/20 py-6 px-4 text-center text-xs text-slate-400 mt-auto">
+            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+                <div class="font-semibold" data-i18n="footerText">© 2026 QUANTUMVERSE ACADEMY. Interactive Physics & Quantum Computing.</div>
+                <div class="flex items-center gap-4 font-bold">
+                    <button onclick="switchSection('dashboard')" class="hover:text-cyan-400 transition" data-i18n="footerHome">Home</button>
+                    <span>•</span>
+                    <button onclick="switchSection('progress')" class="hover:text-cyan-400 transition" data-i18n="navProgress">My Progress</button>
+                    <span>•</span>
+                    <button onclick="switchSection('exam')" class="hover:text-cyan-400 transition" data-i18n="footerCert">Certification</button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- VODAFONE CASH PAYMENT MODAL (20 EGP ONLY) -->
+    <div id="paymentModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card p-6 rounded-3xl max-w-md w-full space-y-5 relative border border-rose-500/40 shadow-2xl my-auto">
+            <button onclick="closeModal('paymentModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center space-y-1.5">
+                <div class="w-12 h-12 mx-auto rounded-full bg-rose-950 border border-rose-500/40 flex items-center justify-center text-rose-400 text-xl font-bold">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+                <h3 class="text-2xl font-black text-white" data-i18n="payModalTitle">Vodafone Cash Subscription (20 EGP)</h3>
+                <p class="text-xs text-slate-400" data-i18n="payModalSub">Transfer 20 EGP to Vodafone Cash only, then enter your transfer details.</p>
+            </div>
+
+            <div class="bg-slate-950 p-4 rounded-2xl border border-rose-500/30 space-y-2 text-xs font-mono text-cyan-300" dir="ltr">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-400">Vodafone Cash Number:</span>
+                    <span class="font-bold text-rose-400 text-sm select-all">01008890631</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-400">Required Amount:</span>
+                    <span class="font-bold text-emerald-400 text-sm">20 EGP</span>
+                </div>
+            </div>
+
+            <form onsubmit="submitVodafonePayment(event)" class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-slate-300" data-i18n="lblSenderPhone">Sender Vodafone Cash Number</label>
+                    <input type="tel" id="payPhoneInput" required placeholder="010xxxxxxxx" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm focus:outline-none focus:border-rose-400 text-white">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-300" data-i18n="lblTxRefNote">Transaction ID / Note</label>
+                    <input type="text" id="payTxRefInput" required placeholder="e.g., Transfer reference or note" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm focus:outline-none focus:border-rose-400 text-white">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-500 font-extrabold text-white shadow-lg hover:brightness-110 transition" data-i18n="btnSubmitReceipt">
+                    Submit Transfer Details (20 EGP)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- LOGIN / SIGNUP MODAL -->
+    <div id="loginModal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-card p-6 rounded-3xl max-w-md w-full space-y-5 relative border border-violet-500/40 shadow-2xl">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center space-y-1">
+                <h3 class="text-2xl font-black text-white" id="authModalHeading">Student Account</h3>
+                <p class="text-xs text-slate-400">Sync your XP, progress, and exam scores across devices.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-950 border border-slate-800 text-xs font-extrabold">
+                <button type="button" id="authModeLogin" onclick="setAuthMode('login')" class="py-2 rounded-lg bg-violet-600 text-white">Sign In</button>
+                <button type="button" id="authModeSignup" onclick="setAuthMode('signup')" class="py-2 rounded-lg text-slate-400 hover:text-white">Create Account</button>
+            </div>
+
+            <form onsubmit="handleAuthSubmit(event)" class="space-y-3">
+                <div id="signupExtraFields" class="hidden space-y-3">
+                    <div>
+                        <label class="text-xs font-bold text-slate-300">Full Name</label>
+                        <input type="text" id="authName" placeholder="Quantum Scholar" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-300">Phone Number</label>
+                        <input type="tel" id="authPhone" placeholder="010xxxxxxxx" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-300">Email Address</label>
+                    <input type="email" id="authEmail" required placeholder="scholar@quantum.edu" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-slate-300">Password</label>
+                    <input type="password" id="authPassword" required minlength="6" placeholder="••••••••" class="w-full mt-1 p-3 rounded-xl bg-slate-900 border border-slate-800 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                </div>
+
+                <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-violet-600 to-pink-600 font-extrabold text-white shadow-lg hover:brightness-110 transition mt-2">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE MODAL -->
+    <div id="certificateModal" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card p-8 rounded-3xl max-w-3xl w-full space-y-6 relative border-4 border-amber-400 bg-slate-950 text-white" id="certificatePrintArea" dir="ltr">
+            <button onclick="closeModal('certificateModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white print:hidden">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="border-2 border-violet-500/40 p-8 rounded-2xl text-center space-y-6 relative bg-gradient-to-b from-slate-900 via-slate-950 to-slate-900">
+                <div class="text-xs uppercase tracking-widest text-amber-400 font-extrabold">Official Credential of Completion</div>
+                <h2 class="text-3xl lg:text-4xl font-black text-cyan-300">QUANTUMVERSE ACADEMY</h2>
+                <p class="text-sm text-slate-400 italic">This official certificate is proudly presented to</p>
+                <h3 class="text-4xl font-extrabold text-amber-300 font-hand" id="certUserName">Quantum Scholar</h3>
+                <p class="text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
+                    For successfully mastering the core foundations of Quantum Physics & Computing including Superposition, Entanglement, Phase Coherence, and Logic Gates.
+                </p>
+                <div class="pt-6 flex justify-between items-end border-t border-slate-800 text-xs text-slate-400">
+                    <div class="text-left">
+                        <div>Issued Date: <span id="certDate">December 2026</span></div>
+                        <div>Verification ID: <span id="certCode" class="font-mono text-cyan-400 font-bold">QV-9920-2026</span></div>
+                    </div>
+                    <div class="text-center">
+                        <div class="font-hand text-2xl text-amber-300">Dr. Quantum Nova</div>
+                        <div class="border-t border-slate-700 pt-1 font-bold text-slate-300">Academic Chair</div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center gap-4 print:hidden">
+                <button onclick="window.print()" class="px-6 py-2.5 bg-amber-400 text-slate-950 font-black rounded-xl hover:bg-amber-300 transition shadow">
+                    <i class="fa-solid fa-print mr-2"></i> Print / Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDK (MODULE) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            updateDoc,
+            collection,
+            getDocs,
+            addDoc
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCIHHSFJKBrGMCZbQ0-MGuvXRyCDAkDnzc",
+            authDomain: "quantumverse-academy-a4f82.firebaseapp.com",
+            projectId: "quantumverse-academy-a4f82",
+            storageBucket: "quantumverse-academy-a4f82.firebasestorage.app",
+            messagingSenderId: "536302938649",
+            appId: "1:536302938649:web:bf1e7cb2609e7e35c7d888",
+            measurementId: "G-Q3814CHJ86"
+        };
+
+        const SUPER_ADMIN_EMAIL = "hamoo123123123m@gmail.com";
+
+        const isFirebaseConfigured = Boolean(
+            firebaseConfig.projectId === "quantumverse-academy-a4f82" &&
+            firebaseConfig.apiKey &&
+            firebaseConfig.apiKey !== "YOUR_API_KEY"
+        );
+
+        let auth = null;
+        let db = null;
+
+        if (isFirebaseConfigured) {
+            const fbApp = initializeApp(firebaseConfig);
+            auth = getAuth(fbApp);
+            db = getFirestore(fbApp);
+            window.firebaseReady = true;
+        } else {
+            window.firebaseReady = false;
+        }
+
+        window.isAuthorizedAdminEmail = function (email) {
+            if (!email) return false;
+            const normalized = email.trim().toLowerCase();
+            if (normalized === SUPER_ADMIN_EMAIL.toLowerCase()) return true;
+            const extraAdmins = appState.adminData.extraAdmins.map(e => e.toLowerCase());
+            return extraAdmins.includes(normalized);
+        };
+
+        window.refreshAdminButtonVisibility = function () {
+            const btn = document.getElementById('navAdminBtn');
+            if (!btn) return;
+            const activeEmail = (auth?.currentUser?.email || appState.user.email || '').trim().toLowerCase();
+            if (window.isAuthorizedAdminEmail(activeEmail)) {
+                btn.classList.remove('hidden');
+            } else {
+                btn.classList.add('hidden');
+            }
+        };
+
+        window.loadExtraAdminsFromCloud = async function () {
+            if (!window.firebaseReady || !auth?.currentUser) return;
+            const currentEmail = (auth.currentUser.email || '').trim().toLowerCase();
+            if (!window.isAuthorizedAdminEmail(currentEmail)) return;
+            try {
+                const snap = await getDoc(doc(db, "config", "admins"));
+                if (snap.exists()) {
+                    const list = Array.isArray(snap.data().extraAdmins) ? snap.data().extraAdmins : [];
+                    appState.adminData.extraAdmins = list
+                        .filter(e => e && e.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase())
+                        .map(e => e.toLowerCase());
+                }
+            } catch (_) {}
+            window.refreshAdminButtonVisibility();
+            renderExtraAdminsList();
+        };
+
+        window.saveExtraAdminsToCloud = async function () {
+            if (!window.firebaseReady) return;
+            const filtered = appState.adminData.extraAdmins
+                .filter(e => e && e.toLowerCase() !== SUPER_ADMIN_EMAIL.toLowerCase())
+                .map(e => e.toLowerCase());
+            await setDoc(doc(db, "config", "admins"), {
+                superAdmin: SUPER_ADMIN_EMAIL,
+                extraAdmins: filtered,
+                updatedAt: new Date().toISOString()
+            }, { merge: true });
+        };
+
+        window.loadLessonsFromCloud = async function () {
+            if (!window.firebaseReady) {
+                renderExtraLessons();
+                return;
+            }
+            try {
+                const snap = await getDocs(collection(db, "lessons"));
+                appState.lessons = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            } catch (_) {}
+            renderExtraLessons();
+        };
+
+        window.addLessonToCloud = async function (lessonObj) {
+            const localLesson = { id: 'lesson_' + Date.now(), ...lessonObj };
+            if (!window.firebaseReady) {
+                appState.lessons.push(localLesson);
+                renderExtraLessons();
+                return;
+            }
+            const ref = await addDoc(collection(db, "lessons"), {
+                ...lessonObj,
+                createdAt: new Date().toISOString()
+            });
+            appState.lessons.push({ id: ref.id, ...lessonObj });
+            renderExtraLessons();
+        };
+
+        window.authMode = 'login';
+        window.setAuthMode = function (mode) {
+            window.authMode = mode;
+            const loginBtn = document.getElementById('authModeLogin');
+            const signupBtn = document.getElementById('authModeSignup');
+            const extra = document.getElementById('signupExtraFields');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            if (mode === 'login') {
+                loginBtn.className = 'py-2 rounded-lg bg-violet-600 text-white';
+                signupBtn.className = 'py-2 rounded-lg text-slate-400 hover:text-white';
+                extra.classList.add('hidden');
+                submitBtn.innerText = 'Sign In';
+            } else {
+                signupBtn.className = 'py-2 rounded-lg bg-violet-600 text-white';
+                loginBtn.className = 'py-2 rounded-lg text-slate-400 hover:text-white';
+                extra.classList.remove('hidden');
+                submitBtn.innerText = 'Create Account';
+            }
+        };
+
+        window.syncUserToCloud = async function () {
+            if (!window.firebaseReady || !auth.currentUser) return;
+            const uid = auth.currentUser.uid;
+            const isSuper = auth.currentUser.email?.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
+            await setDoc(doc(db, "students", uid), {
+                name: appState.user.name,
+                email: appState.user.email,
+                phone: appState.user.phone,
+                xp: appState.user.xp,
+                level: appState.user.level,
+                hasAccess: isSuper ? true : !!appState.user.hasAccess,
+                visitedTopics: Array.from(appState.user.visitedTopics),
+                completedTopics: Array.from(appState.user.completedTopics),
+                examHistory: appState.user.examHistory,
+                updatedAt: new Date().toISOString()
+            }, { merge: true });
+        };
+
+        window.saveVodafonePaymentToCloud = async function (paymentObj) {
+            if (!window.firebaseReady) return;
+            if (!auth.currentUser) {
+                throw new Error("يجب تسجيل الدخول بحسابك أولاً لإرسال طلب الدفع.");
+            }
+            await addDoc(collection(db, "payments"), {
+                ...paymentObj,
+                userId: auth.currentUser.uid,
+                method: 'vodafone_cash',
+                recipientNumber: '01008890631',
+                amountEGP: 20,
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            });
+        };
+
+        window.loadAdminFromCloud = async function () {
+            await window.loadExtraAdminsFromCloud();
+            await window.loadLessonsFromCloud();
+            if (!window.firebaseReady) {
+                renderAdminPanel();
+                return;
+            }
+            const stuSnap = await getDocs(collection(db, "students"));
+            appState.adminData.students = stuSnap.docs.map(d => {
+                const data = d.data();
+                return {
+                    id: d.id,
+                    name: data.name || 'Scholar',
+                    email: data.email || '',
+                    phone: data.phone || '',
+                    xp: data.xp || 0,
+                    progress: `${(data.completedTopics || []).length}/4 Topics`,
+                    access: !!data.hasAccess
+                };
+            });
+
+            const paySnap = await getDocs(collection(db, "payments"));
+            let revEGP = 0;
+            const pending = [];
+            paySnap.docs.forEach(d => {
+                const p = d.data();
+                const amt = Number(p.amountEGP || 20);
+                if (p.status === 'approved') revEGP += amt;
+                else pending.push({ id: d.id, ...p });
+            });
+            appState.adminData.pendingPayments = pending;
+            appState.adminData.totalRevenueEGP = revEGP;
+            renderAdminPanel();
+        };
+
+        window.approveCloudPayment = async function (payId, studentId, name, phone) {
+            if (!window.firebaseReady) {
+                approveStudentPayment(payId, name, phone);
+                return;
+            }
+            await updateDoc(doc(db, "payments", payId), { status: 'approved' });
+            if (studentId) {
+                await updateDoc(doc(db, "students", studentId), { hasAccess: true });
+            }
+            showToast(`Activated 20 EGP payment for ${name}!`, 'success');
+            await window.loadAdminFromCloud();
+        };
+
+        window.openAdminSection = async function () {
+            const activeEmail = auth?.currentUser?.email || appState.user.email || '';
+            if (!window.isAuthorizedAdminEmail(activeEmail)) {
+                showToast(appState.lang === 'AR' ? 'هذا القسم مخصص للأدمن فقط.' : 'Admin access only.', 'warning');
+                return;
+            }
+            await window.loadAdminFromCloud();
+            switchSection('admin');
+        };
+
+        window.handleAuthSubmit = async function (e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value;
+            const nameInput = document.getElementById('authName').value.trim();
+            const phoneInput = document.getElementById('authPhone').value.trim();
+
+            if (!window.firebaseReady) {
+                appState.user.name = nameInput || email.split('@')[0];
+                appState.user.email = email;
+                appState.user.phone = phoneInput || appState.user.phone;
+                if (email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
+                    appState.user.hasAccess = true;
+                }
+                updateAccessUI();
+                updateUserUI();
+                window.refreshAdminButtonVisibility();
+                closeModal('loginModal');
+                showToast('Signed in locally (configure Firebase keys for cloud sync).', 'info');
+                return;
+            }
+
+            try {
+                if (window.authMode === 'signup') {
+                    const cred = await createUserWithEmailAndPassword(auth, email, password);
+                    const isSuper = email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
+                    appState.user.name = nameInput || email.split('@')[0];
+                    appState.user.email = email;
+                    appState.user.phone = phoneInput || '';
+                    appState.user.hasAccess = isSuper;
+                    await setDoc(doc(db, "students", cred.user.uid), {
+                        name: appState.user.name,
+                        email,
+                        phone: appState.user.phone,
+                        xp: 0,
+                        level: 1,
+                        hasAccess: isSuper,
+                        visitedTopics: [],
+                        completedTopics: [],
+                        examHistory: []
+                    });
+                    showToast('Account created! New students start locked until 20 EGP payment activation.', 'success');
+                } else {
+                    await signInWithEmailAndPassword(auth, email, password);
+                    showToast('Signed in successfully!', 'success');
+                }
+                closeModal('loginModal');
+            } catch (err) {
+                showToast(err.message, 'warning');
+            }
+        };
+
+        window.logoutFirebaseUser = async function () {
+            if (window.firebaseReady && auth.currentUser) {
+                await signOut(auth);
+                showToast('Signed out.', 'info');
+            } else {
+                appState.user.email = 'scholar@quantum.edu';
+                appState.user.hasAccess = false;
+                updateAccessUI();
+                window.refreshAdminButtonVisibility();
+                showToast('Signed out.', 'info');
+            }
+        };
+
+        if (window.firebaseReady) {
+            onAuthStateChanged(auth, async (user) => {
+                const badge = document.getElementById('cloudSyncBadge');
+                const logoutBtn = document.getElementById('logoutBtn');
+
+                if (user) {
+                    logoutBtn.classList.remove('hidden');
+                    badge.innerText = 'Cloud Synced';
+                    badge.className = 'text-emerald-400 font-bold';
+
+                    const isSuper = user.email?.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase();
+                    const snap = await getDoc(doc(db, "students", user.uid));
+                    if (snap.exists()) {
+                        const d = snap.data();
+                        appState.user.name = d.name || user.email.split('@')[0];
+                        appState.user.email = user.email;
+                        appState.user.phone = d.phone || '';
+                        appState.user.xp = d.xp || 0;
+                        appState.user.level = d.level || 1;
+                        appState.user.hasAccess = isSuper ? true : !!d.hasAccess;
+                        appState.user.visitedTopics = new Set(d.visitedTopics || []);
+                        appState.user.completedTopics = new Set(d.completedTopics || []);
+                        appState.user.examHistory = d.examHistory || [];
+                    } else {
+                        appState.user.name = user.email.split('@')[0];
+                        appState.user.email = user.email;
+                        appState.user.hasAccess = isSuper;
+                    }
+                    await window.loadExtraAdminsFromCloud();
+                    await window.loadLessonsFromCloud();
+                    updateAccessUI();
+                    updateUserUI();
+                    renderProgressSection();
+                } else {
+                    logoutBtn.classList.add('hidden');
+                    badge.innerText = 'Guest';
+                    badge.className = 'text-slate-400 font-bold';
+                    appState.user.email = 'scholar@quantum.edu';
+                    appState.user.hasAccess = false;
+                    updateAccessUI();
+                }
+                window.refreshAdminButtonVisibility();
+            });
+        }
+    </script>
+
+    <!-- CORE INTERACTIVE SCRIPTS -->
+    <script>
+        const SUPER_ADMIN_EMAIL_CONST = "hamoo123123123m@gmail.com";
+        const VODAFONE_CASH_NUMBER = "01008890631";
+        const SUBSCRIPTION_PRICE_EGP = 20;
+
+        const appState = {
+            lang: 'EN',
+            theme: 'dark',
+            user: {
+                name: 'Quantum Scholar',
+                email: 'scholar@quantum.edu',
+                phone: '01012345678',
+                xp: 0,
+                level: 1,
+                hasAccess: false,
+                visitedTopics: new Set(),
+                completedTopics: new Set(),
+                examHistory: []
+            },
+            lessons: [],
+            qubitState: { theta: 90, phi: 0 },
+            bellState: { measuredAlice: null, measuredBob: null },
+            circuitGates: [],
+            coherenceNoise: 0,
+            examTimer: null,
+            examTimeRemaining: 180,
+            examCurrentIndex: 0,
+            examScore: 0,
+            adminData: {
+                extraAdmins: [],
+                students: [
+                    { id: '1', name: 'Ahmed Ali', email: 'ahmed@gmail.com', phone: '01011112222', xp: 125, progress: '3/4 Topics', access: true },
+                    { id: '2', name: 'Sara Hassan', email: 'sara@yahoo.com', phone: '01122223333', xp: 50, progress: '1/4 Topics', access: true },
+                    { id: '3', name: 'Omar Khaled', email: 'omar@gmail.com', phone: '01233334444', xp: 0, progress: '0/4 Topics', access: false },
+                ],
+                pendingPayments: [
+                    { id: 'pay1', studentName: 'Omar Khaled', phone: '01233334444', txRef: 'VF-88412', amountEGP: 20 }
+                ],
+                totalRevenueEGP: 40
+            }
+        };
+
+        let toastTimeout = null;
+        function showToast(msg, type = 'info') {
+            const banner = document.getElementById('toastBanner');
+            const textEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            textEl.innerText = msg;
+            if (type === 'success') iconEl.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+            else if (type === 'warning') iconEl.className = 'fa-solid fa-triangle-exclamation text-amber-400 text-lg';
+            else iconEl.className = 'fa-solid fa-circle-info text-cyan-400 text-lg';
+            banner.classList.remove('hidden');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => banner.classList.add('hidden'), 4000);
+        }
+
+        const i18n = {
+            EN: {
+                navDashboard: "Explore", navQubit: "Bit vs Qubit", navEntanglement: "Entanglement",
+                navSuperposition: "Superposition", navGates: "Gates", navProgress: "My Progress",
+                navLeaderboard: "Leaderboard", navExam: "Final Exam", navAdmin: "Admin",
+                themeLight: "Light", themeDark: "Dark",
+                lockBannerTitle: "Courses, Exam & Certificate Locked",
+                lockBannerDesc: "Transfer 20 EGP via Vodafone Cash to 01008890631 and submit your transfer details to unlock full access.",
+                btnPayVodafone: "Pay 20 EGP (Vodafone Cash)",
+                heroBadge: "Interactive Quantum Physics & Computing",
+                heroTitle: "Master Quantum Computing with <span class=\"bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-violet-400 to-pink-500\">Human Intuition</span> & Visual Sims",
+                heroDescription: "Demystifying qubits, quantum entanglement, superposition wave interference, and logic gate circuit architecture through hands-on visualizers.",
+                btnStartCourse: "Start Interactive Course", btnViewProgress: "View My Progress",
+                btnSubscribe: "Subscribe Course (20 EGP)", tutorNoteTitle: "✍️ Tutor's Personal Note:",
+                tutorNoteText: "\"Quantum physics isn't magic—it's just probability and wave math! Don't worry if it feels counter-intuitive at first. Play with the Bloch sphere!\"",
+                lvlProg: "Level Progress", expPts: "Experience Points", topMast: "Topics Mastered",
+                exmStat: "Exam Status", examLocked: "Locked (20 EGP Required)", examUnlocked: "Unlocked & Ready",
+                extraLessonsTitle: "Additional Academy Lessons", extraLessonsEmpty: "No additional lessons published yet.",
+                progSubHeader: "Analytics & Achievements", progHeader: "My Course Progress & Exam Results",
+                progOverallTitle: "Overall Academy Completion",
+                progOverallDesc: "Calculated based on completed course lessons, checkpoints, and the final exam.",
+                progTotalXP: "Total XP", progCoursesDone: "Courses Completed", progBestExam: "Best Exam Score",
+                progCertStatus: "Certificate", progCourseBreakdown: "Course-by-Course Breakdown",
+                progExamHistoryTitle: "Final Exam Attempts & Results", btnTakeExam: "Take Exam",
+                thAttempt: "Attempt", thDate: "Date", thScore: "Score", thResult: "Result", thAction: "Action",
+                coreCurriculum: "Core Curriculum Topics",
+                t1Title: "Bit vs Quantum Qubit", t1Desc: "Classical binary bits vs quantum superposition states. Explore state vectors and interactive 3D Bloch sphere projections.", t1SimName: "Bloch Sphere Visualizer",
+                t2Title: "Quantum Entanglement", t2Desc: "Einstein's \"Spooky action at a distance\", Bell state preparation, and correlated measurement collapse across space.", t2SimName: "Bell State Lab",
+                t3Title: "Quantum Superposition", t3Desc: "Combining probability amplitudes, constructive & destructive wave interference, and simultaneous multi-state presence.", t3SimName: "Wave Amplitude Lab",
+                t4Title: "Quantum Gates & Circuits", t4Desc: "Hadamard (H), Pauli-X, Pauli-Z, and CNOT operations. Build custom quantum circuits and evaluate state transformations.", t4SimName: "Interactive Composer",
+                t1Header: "Classical Bit vs. Quantum Qubit", btnDashboard: "Dashboard", t1Intuitive: "Intuitive Comparison",
+                t1Text1: "A classical bit is like a standard light switch: it can strictly be either 0 (OFF) or 1 (ON).",
+                t1Text2: "A Qubit is like a spinning coin before it lands. While spinning in motion, it is in a Superposition—a probability mix of both 0 and 1 until measured.",
+                t1BlochTitle: "The Bloch Sphere", t1BlochText1: "Physical qubits are engineered from electron spins or photon polarizations.",
+                t1BlochText2: "We represent qubit states visually on the Bloch Sphere: North Pole represents |0⟩, South Pole represents |1⟩, and the equator represents equal superposition.",
+                t1NoteTitle: "📝 Quick Handwritten Note:", t1NoteText: "\"Remember! Measurement collapses wavefunction probabilities into a single definite state (|0⟩ or |1⟩). You can't observe superposition directly without locking it down!\"",
+                t1SimTitle: "Interactive 3D Bloch Sphere Simulator", t1SimDesc: "Rotate theta (θ) and phi (φ) angles to see the state vector change in real time.",
+                lblTheta: "Theta Angle (θ): Polar Tilt", lblPhi: "Phi Angle (φ): Azimuthal Phase", lblProbDist: "Probability Outcome Distribution",
+                btnMeasure: "Measure Qubit (Collapse Wavefunction)", t1QuizTitle: "Topic 1 Checkpoint (+25 XP)",
+                t1QuizQ: "What happens when a qubit in equal superposition is physically measured?",
+                t1OptA: "A. It remains in superposition permanently while storing dual values.", t1OptB: "B. Its wavefunction collapses into either definite state |0⟩ or |1⟩.",
+                t1OptC: "C. It transforms directly into a classical byte.", t1OptD: "D. It multiplies into two separate qubits.",
+                t2Header: "Quantum Entanglement", t2CorrTitle: "Correlated States",
+                t2CorrText: "When two qubits become entangled, their physical properties become inextricably linked regardless of distance.",
+                t2BellTitle: "Bell Pairs", t2BellText: "In a standard Bell State |Φ⁺⟩, measuring Qubit A immediately reveals the outcome for Qubit B across lightyears.",
+                t2NoteTitle: "💡 Physics Note:", t2NoteText: "\"Einstein famously called this 'Spooky action at a distance' because he couldn't believe state collapse happens instantaneously!\"",
+                t2SimTitle: "Bell State Entanglement Lab", t2SimDesc: "Generate an entangled photon pair and observe correlated measurement outcomes.",
+                btnGenPair: "Generate New Entangled Pair", stationAlice: "Alice (Earth Lab)", stationBob: "Bob (Mars Base)",
+                btnMeasureA: "Measure Qubit A", btnMeasureB: "Measure Qubit B",
+                entangleStatusDefault: "Status: Pair entangled in Bell State |Φ⁺⟩. Awaiting measurement...",
+                t2QuizTitle: "Topic 2 Checkpoint (+25 XP)",
+                t2QuizQ: "Can quantum entanglement be used to send faster-than-light secret classical text messages?",
+                t2OptA: "A. Yes, messages travel instantaneously through space without delay.",
+                t2OptB: "B. No, individual measurement outcomes are random without classical verification channels.",
+                t2OptC: "C. Only if the qubits are kept in liquid nitrogen.", t2OptD: "D. Yes, but only between Earth and Mars.",
+                t3Header: "Quantum Superposition", t3SimulTitle: "Simultaneous States",
+                t3SimulText: "Superposition allows a quantum system to exist as a linear combination of multiple foundational states (|0⟩ and |1⟩) simultaneously until observed.",
+                t3ProbTitle: "Probability Amplitudes", t3ProbText: "|ψ⟩ = α|0⟩ + β|1⟩, where |α|² + |β|² = 1. The squared magnitudes dictate the measurement probabilities.",
+                t3NoteTitle: "💡 Intuition Note:", t3NoteText: "\"Think of Superposition like musical chord notes playing together before a microphone records a single definitive frequency!\"",
+                t3SimDesc: "Adjust the mixing phase angle to observe constructive and destructive wave interference.",
+                lblPhaseShift: "Superposition Phase Shift (θ):", lblInterferenceType: "Interference Type:", btnResetPhase: "Reset Phase",
+                t3QuizTitle: "Topic 3 Checkpoint (+25 XP)",
+                t3QuizQ: "In a quantum superposition state |ψ⟩ = α|0⟩ + β|1⟩, what must the sum of squared probabilities |α|² + |β|² always equal?",
+                t3OptA: "A. Exactly 1 (total probability sums to 100%).", t3OptB: "B. Exactly 2 (representing dual states).",
+                t3OptC: "C. Zero, because probabilities cancel out.", t3OptD: "D. Infinity due to multi-verse states.",
+                t4Header: "Quantum Gates & Circuit Architecture",
+                hGateTitle: "Hadamard Gate (H)", hGateDesc: "Puts basis states |0⟩ or |1⟩ into equal superposition.",
+                xGateTitle: "Pauli-X Gate (NOT)", xGateDesc: "Bit flip operation: converts |0⟩ to |1⟩ and vice versa.",
+                zGateTitle: "Pauli-Z Gate", zGateDesc: "Phase flip operation: flips the phase sign of state |1⟩.",
+                cnotGateTitle: "CNOT Gate", cnotGateDesc: "2-Qubit controlled gate used to create entanglement.",
+                t4SimTitle: "Quantum Circuit Builder", t4SimDesc: "Click gate buttons below to attach them sequentially to Qubit wire 0.",
+                btnClearWire: "Clear Wire", placeholderWire: "Click buttons below to append quantum gates...",
+                btnAddH: "+ Add Hadamard [H]", btnAddX: "+ Add Pauli-X [X]", btnAddZ: "+ Add Pauli-Z [Z]",
+                btnExecuteCircuit: "Execute Circuit", lblOutVector: "Output Quantum Vector", circuitDefaultState: "Current State: |0⟩",
+                t4QuizTitle: "Topic 4 Checkpoint (+25 XP)",
+                t4QuizQ: "Applying a Hadamard (H) gate twice consecutively to state |0⟩ produces which state?",
+                t4OptA: "A. Returns back to initial state |0⟩ (Hadamard is its own inverse).", t4OptB: "B. Forces a permanent state collapse to |1⟩.",
+                t4OptC: "C. Erases the qubit state from memory.", t4OptD: "D. Creates three entangled qubits.",
+                leaderboardHeader: "Top Quantum Scholars Leaderboard", adminHeader: "Admin Control Panel",
+                lblTotalStudents: "Total Enrolled Students", lblPendingPayments: "Pending Subscriptions", lblRevenue: "Total Revenue Generated",
+                adminPaymentRequests: "Vodafone Cash Transfer Requests (20 EGP -> 01008890631)",
+                adminManageAdmins: "Manage Extra Admins (Super Admin Fixed)", btnAddAdmin: "Add Admin",
+                adminAddLesson: "Publish New Lesson to Firestore", lblLessonTitle: "Lesson Title",
+                lblLessonTag: "Tag / Module", lblLessonContent: "Lesson Content", btnPublishLesson: "Save Lesson to Firestore",
+                adminStudentProgress: "Student Watch History & Exam Scores",
+                examHeader: "Quantumverse Academy Certification Exam", examSubHeader: "Quantum Mastery Test",
+                examReadyTitle: "Ready for your Official Quantum Scholar Title?",
+                examReadyDesc: "The final exam consists of 4 randomized multi-topic questions with 4 distinct choices each and a 3-minute timer. Score 75% or higher to earn your verified certificate!",
+                btnBeginExam: "Begin Final Assessment Now", btnSubmitAnswer: "Submit Answer & Next",
+                btnRetakeExam: "Retake Exam", btnViewCert: "View & Print Quantum Scholar Certificate",
+                payModalTitle: "Vodafone Cash Subscription (20 EGP)",
+                payModalSub: "Transfer 20 EGP to Vodafone Cash only, then enter your transfer details.",
+                lblSenderPhone: "Sender Vodafone Cash Number", lblTxRefNote: "Transaction ID / Note",
+                btnSubmitReceipt: "Submit Transfer Details (20 EGP)",
+                footerText: "© 2026 QUANTUMVERSE ACADEMY. Interactive Physics & Quantum Computing.", footerHome: "Home", footerCert: "Certification"
+            },
+            AR: {
+                navDashboard: "استكشف", navQubit: "البت مقابل الكيوبت", navEntanglement: "التشابك الكمي",
+                navSuperposition: "التراكب الكمي", navGates: "البوابات الكمية", navProgress: "تقدمي",
+                navLeaderboard: "المتصدرون", navExam: "الاختبار النهائي", navAdmin: "الأدمن",
+                themeLight: "فاتح", themeDark: "داكن",
+                lockBannerTitle: "الكورسات والامتحان والشهادة مقفولة لحين الدفع",
+                lockBannerDesc: "حوّل 20 جنيه مصري فودافون كاش على الرقم 01008890631 وسجّل بيانات التحويل لتفعيل حسابك.",
+                btnPayVodafone: "دفع 20 جنيه (فودافون كاش)",
+                heroBadge: "الفيزياء والحوسبة الكمية التفاعلية",
+                heroTitle: "أتقن الحوسبة الكمية <span class=\"bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-violet-400 to-pink-500\">بفهم بديهي</span> ومحاكاة بصرية",
+                heroDescription: "تبسيط مفاهيم الكيوبت، التشابك الكمي، تداخل موجات التراكب، وهندسة الدوائر الكمية من خلال محاكاة بصرية تفاعلية.",
+                btnStartCourse: "افتح الكورس التفاعلي", btnViewProgress: "عرض تقدمي ونتائجي",
+                btnSubscribe: "اشترك في الكورس (20 جنيه)", tutorNoteTitle: "✍️ ملاحظة المعلم الشخصية:",
+                tutorNoteText: "\"الفيزياء الكمية ليست سحراً—إنها مجرد رياضيات احتمالات وموجات! لا تقلق إذا بدت غير منطقية في البداية. جرب كرة بلوخ أدناه!\"",
+                lvlProg: "مستوى التقدم", expPts: "نقاط الخبرة XP", topMast: "المواضيع المتقنة",
+                exmStat: "حالة الاختبار", examLocked: "مقفول (يلزم 20 جنيه)", examUnlocked: "متاح وجاهز",
+                extraLessonsTitle: "دروس إضافية من الأكاديمية", extraLessonsEmpty: "لا توجد دروس إضافية منشورة حالياً.",
+                progSubHeader: "الإحصائيات والإنجازات", progHeader: "تقدمي في الكورسات ونتائج الامتحانات",
+                progOverallTitle: "نسبة الإنجاز الكلية في الأكاديمية",
+                progOverallDesc: "تُحسب بناءً على تصفح الدروس واجتياز اختبارات الكورسات الأربعة والامتحان النهائي.",
+                progTotalXP: "إجمالي النقاط", progCoursesDone: "الكورسات المكتملة", progBestExam: "أعلى نتيجة امتحان",
+                progCertStatus: "الشهادة المعتمدة", progCourseBreakdown: "نسبة الإنجاز لكل كورس من الأربعة",
+                progExamHistoryTitle: "سجل محاولات ونتائج الامتحان النهائي", btnTakeExam: "ابدأ الامتحان",
+                thAttempt: "المحاولة", thDate: "التاريخ", thScore: "الدرجة", thResult: "الحالة", thAction: "إجراء",
+                coreCurriculum: "المواضيع الدراسية الأساسية",
+                t1Title: "البت الكلاسيكي مقابل الكيوبت الكمي", t1Desc: "مقارنة البتات الثنائية مع حالات التراكب الكمي. استكشف متجهات الحالة ومجسم كرة بلوخ ثلاثي الأبعاد.", t1SimName: "محاكي كرة بلوخ",
+                t2Title: "التشابك الكمي", t2Desc: "مفهوم أينشتاين \"التأثير الشبحي عن بُعد\"، تحضير حالة بيل، وانهيار القياسات المترابطة عبر الفضاء.", t2SimName: "معمل حالات بيل",
+                t3Title: "التراكب الكمي", t3Desc: "دمج سعات الاحتمالات، التداخل الموجي البناء والهدام، والوجود في حالات متعددة في نفس الوقت.", t3SimName: "معمل سعة الموجات",
+                t4Title: "البوابات والدائرات الكمية", t4Desc: "عمليات هادامارد (H)، باولي-X، باولي-Z، وبوابة CNOT. ابنِ دائرتك الكمية وقيم تحولات الحالة.", t4SimName: "مصمم الدوائر الكمية",
+                t1Header: "البت الكلاسيكي مقابل الكيوبت الكمي", btnDashboard: "لوحة التحكم", t1Intuitive: "مقارنة مبسطة",
+                t1Text1: "البت الكلاسيكي يشبه مفتاح الكهرباء: إما أن يكون مغلقاً 0 أو مفتوحاً 1.",
+                t1Text2: "الكيوبت يشبه عملة معدنية تدور في الهواء. أثناء دورانها تكون في حالة تراكب—خليط احتمالي بين 0 و 1 حتى يتم قياسها.",
+                t1BlochTitle: "كرة بلوخ (Bloch Sphere)", t1BlochText1: "تمثل الكيوبات الفيزيائية باستخدام دوران الإلكترونات أو استقطاب الفوتونات.",
+                t1BlochText2: "نعرض حالات الكيوبت بصرياً على كرة بلوخ: القطب الشمالي يمثل |0⟩، القطب الجنوبي يمثل |1⟩، وخط الاستواء يمثل التراكب المتساوي.",
+                t1NoteTitle: "📝 ملاحظة خطية سريعة:", t1NoteText: "\"تذكر! القياس يؤدي إلى انهيار الدالة الموجية إلى حالة واحدة محددة (|0⟩ أو |1⟩). لا يمكنك رؤية التراكب مباشرة دون تثبيته!\"",
+                t1SimTitle: "محاكي كرة بلوخ ثلاثي الأبعاد", t1SimDesc: "قم بتدوير زوايا سيتا (θ) وفي (φ) لمشاهدة تغير متجه الحالة في الوقت الفعلي.",
+                lblTheta: "زاوية سيتا (θ): الميل القطبي", lblPhi: "زاوية في (φ): الطور الزاوي", lblProbDist: "توزيع احتمالات نتائج القياس",
+                btnMeasure: "قياس الكيوبت (انهيار الدالة الموجية)", t1QuizTitle: "اختبار الموضوع الأول (+25 XP)",
+                t1QuizQ: "ماذا يحدث عندما يتم قياس كيوبت موجود في حالة تراكب متساوي بشكل فيزيائي؟",
+                t1OptA: "أ. يبقى في حالة التراكب بشكل دائم مخزناً القيمتين.", t1OptB: "ب. تنهار دالته الموجية إلى حالة واحدة محددة |0⟩ أو |1⟩.",
+                t1OptC: "ج. يتحول مباشرة إلى بايت كلاسيكي.", t1OptD: "د. يتضاعف إلى كيوبتين منفصلين.",
+                t2Header: "التشابك الكمي", t2CorrTitle: "الحالات المترابطة",
+                t2CorrText: "عندما يتشابك كيوبتان، ترتبط خواصهما الفيزيائية بشكل وثيق بغض النظر عن المسافة بينهما.",
+                t2BellTitle: "أزواج بيل (Bell Pairs)", t2BellText: "في حالة بيل القياسية |Φ⁺⟩، فإن قياس الكيوبت أ يكشف فوراً عن نتيجة الكيوبت ب حتى لو كان بينهما سنوات ضوئية.",
+                t2NoteTitle: "💡 ملاحظة فيزيائية:", t2NoteText: "\"أطلق أينشتاين على هذا بـ 'التأثير الشبحي عن بُعد' لأنه لم يستوعب كيف يحدث انهيار الحالة بشكل لحظي!\"",
+                t2SimTitle: "معمل التشابك الكمي لحالات بيل", t2SimDesc: "أنشئ زوجاً متشابكاً من الفوتونات ولاحظ نتائج القياس المترابطة.",
+                btnGenPair: "توليد زوج متشابك جديد", stationAlice: "أليس (معمل الأرض)", stationBob: "بوب (قاعدة المريخ)",
+                btnMeasureA: "قياس الكيوبت أ", btnMeasureB: "قياس الكيوبت ب",
+                entangleStatusDefault: "الحالة: الزوج متشابك في حالة بيل |Φ⁺⟩. في انتظار القياس...",
+                t2QuizTitle: "اختبار الموضوع الثاني (+25 XP)",
+                t2QuizQ: "هل يمكن استخدام التشابك الكمي لإرسال رسائل نصية كلاسيكية أسرع من الضوء؟",
+                t2OptA: "أ. نعم، تنتقل الرسائل فوراً عبر الفضاء دون أي تأخير.",
+                t2OptB: "ب. لا، نتائج القياس الفردية عشوائية وتتطلب قنوات تواصل كلاسيكية للتحقق.",
+                t2OptC: "ج. فقط إذا تم حفظ الكيوبتات في النيتروجين السائل.", t2OptD: "د. نعم، ولكن فقط بين الأرض والمريخ.",
+                t3Header: "التراكب الكمي", t3SimulTitle: "الحالات المتزامنة",
+                t3SimulText: "يسمح التراكب للنظام الكمي بالوجود كتراكيب خطية من حالات متعددة (|0⟩ و |1⟩) في نفس الوقت حتى يتم رصده.",
+                t3ProbTitle: "سعات الاحتمال", t3ProbText: "|ψ⟩ = α|0⟩ + β|1⟩، حيث |α|² + |β|² = 1. مربعات القيم تحدد احتمالات نتائج القياس.",
+                t3NoteTitle: "💡 ملاحظة مبسطة:", t3NoteText: "\"تخيل التراكب مثل نغمات آكورد موسيقي تعزف معاً قبل أن يسجل الميكروفون تردد نغمة واحدة محددة!\"",
+                t3SimDesc: "اضبط زاوية الطور لملاحظة التداخل الموجي البناء والهدام.",
+                lblPhaseShift: "إزاحة الطور للتراكب (θ):", lblInterferenceType: "نوع التداخل:", btnResetPhase: "إعادة ضبط الطور",
+                t3QuizTitle: "اختبار الموضوع الثالث (+25 XP)",
+                t3QuizQ: "في حالة التراكب الكمي |ψ⟩ = α|0⟩ + β|1⟩، ماذا يجب أن يساوي دائماً مجموع مربع الاحتمالات |α|² + |β|²؟",
+                t3OptA: "أ. يساوي 1 تماماً (مجموع الاحتمالات الكلي 100%).", t3OptB: "ب. يساوي 2 تماماً (يمثل حالتين).",
+                t3OptC: "ج. صفر، لأن الاحتمالات تلغي بعضها.", t3OptD: "د. ما لا نهاية بسبب العوالم المتعددة.",
+                t4Header: "البوابات والهندسة الكمية",
+                hGateTitle: "بوابة هادامارد (H)", hGateDesc: "تضع حالات الأساس |0⟩ أو |1⟩ في حالة تراكب متساوي.",
+                xGateTitle: "بوابة باولي-X (NOT)", xGateDesc: "عملية قلب البت: تحول |0⟩ إلى |1⟩ والعكس.",
+                zGateTitle: "بوابة باولي-Z", zGateDesc: "عملية قلب الطور: تعكس إشارة الطور للحالة |1⟩.",
+                cnotGateTitle: "بوابة CNOT", cnotGateDesc: "بوابة تحكم ثنائية تستخدم لإحداث التشابك.",
+                t4SimTitle: "منشئ الدائرات الكمية", t4SimDesc: "انقر على أزرار البوابات أدناه لإضافتها بالتتابع على خط الكيوبت 0.",
+                btnClearWire: "مسح الخط", placeholderWire: "انقر على الأزرار أدناه لإضافة بوابات كمية...",
+                btnAddH: "+ إضافة هادامارد [H]", btnAddX: "+ إضافة باولي-X [X]", btnAddZ: "+ إضافة باولي-Z [Z]",
+                btnExecuteCircuit: "تشغيل الدائرة الكمية", lblOutVector: "متجه المخرجات الكمية", circuitDefaultState: "الحالة الحالية: |0⟩",
+                t4QuizTitle: "اختبار الموضوع الرابع (+25 XP)",
+                t4QuizQ: "تطبيق بوابة هادامارد (H) مرتين متتاليتين على الحالة |0⟩ ينتج أي حالة؟",
+                t4OptA: "أ. يعود إلى الحالة الأولية |0⟩ (هادامارد معكوس لنفسه).", t4OptB: "ب. يجبر النظام على الانهيار الدائم إلى |1⟩.",
+                t4OptC: "ج. يمسح حالة الكيوبت من الذاكرة.", t4OptD: "د. ينشئ ثلاثة كيوبتات متشابكة.",
+                leaderboardHeader: "لوحة متصدري الباحثين الكميين", adminHeader: "لوحة تحكم الأدمن والمدفوعات",
+                lblTotalStudents: "إجمالي الطلاب المسجلين", lblPendingPayments: "طلبات الاشتراك المعلقة", lblRevenue: "إجمالي الإيرادات (جنيه)",
+                adminPaymentRequests: "طلبات تحويل فودافون كاش (20 جنيه -> 01008890631)",
+                adminManageAdmins: "إدارة الأدمنز الإضافيين (السوبر أدمن ثابت)", btnAddAdmin: "إضافة أدمن",
+                adminAddLesson: "إضافة درس جديد وحفظه في Firestore", lblLessonTitle: "عنوان الدرس",
+                lblLessonTag: "تصنيف / وحدة", lblLessonContent: "محتوى الدرس", btnPublishLesson: "حفظ الدرس في Firestore",
+                adminStudentProgress: "سجل مشاهدات ودرجات الطلاب",
+                examHeader: "اختبار شهادة أكاديمية كوانتوم فيرس", examSubHeader: "اختبار إتقان مفاهيم الكم",
+                examReadyTitle: "هل أنت جاهز للحصول على لقب باحث كمي رسمي؟",
+                examReadyDesc: "يتكون الاختبار النهائي من 4 أسئلة متعددة الخيارات تشمل كافة المواضيع مع مؤقت مدته 3 دقائق. احصل على 75% أو أكثر لنيل شهادتك المعتمدة!",
+                btnBeginExam: "ابدأ الاختبار النهائي الآن", btnSubmitAnswer: "تأكيد الإجابة والتالي",
+                btnRetakeExam: "إعادة الاختبار", btnViewCert: "عرض وطباعة شهادة الباحث الكمي",
+                payModalTitle: "اشتراك الكورس (20 جنيه فودافون كاش)",
+                payModalSub: "حوّل 20 جنيه على رقم فودافون كاش 01008890631 فقط ثم سجّل بيانات التحويل.",
+                lblSenderPhone: "الرقم المحوّل منه (فودافون كاش)", lblTxRefNote: "رقم العملية / ملاحظة",
+                btnSubmitReceipt: "إرسال بيانات التحويل (20 جنيه)",
+                footerText: "© 2026 أكاديمية كوانتوم فيرس. فيزياء وحوسبة كمية تفاعلية.", footerHome: "الرئيسية", footerCert: "الشهادات"
+            }
+        };
+
+        function hasCourseAccess() {
+            const email = (appState.user.email || '').trim().toLowerCase();
+            if (email === SUPER_ADMIN_EMAIL_CONST.toLowerCase()) return true;
+            return Boolean(appState.user.hasAccess);
+        }
+
+        function updateAccessUI() {
+            const unlocked = hasCourseAccess();
+            const banner = document.getElementById('accessLockBanner');
+            const subBtn = document.getElementById('btnSubscribeHero');
+            const dashCert = document.getElementById('dashCertStatus');
+            const isAr = appState.lang === 'AR';
+
+            if (banner) banner.classList.toggle('hidden', unlocked);
+            if (subBtn) subBtn.classList.toggle('hidden', unlocked);
+            if (dashCert) {
+                if (unlocked) {
+                    dashCert.innerText = isAr ? i18n.AR.examUnlocked : i18n.EN.examUnlocked;
+                    dashCert.className = "text-base font-extrabold text-emerald-400";
+                } else {
+                    dashCert.innerText = isAr ? i18n.AR.examLocked : i18n.EN.examLocked;
+                    dashCert.className = "text-base font-extrabold text-rose-400";
+                }
+            }
+            renderExtraLessons();
+        }
+
+        async function submitVodafonePayment(e) {
+            e.preventDefault();
+            const phone = document.getElementById('payPhoneInput').value.trim();
+            const txRef = document.getElementById('payTxRefInput').value.trim();
+            const entry = {
+                studentName: appState.user.name,
+                phone,
+                txRef,
+                amountEGP: SUBSCRIPTION_PRICE_EGP
+            };
+
+            try {
+                if (window.saveVodafonePaymentToCloud) {
+                    await window.saveVodafonePaymentToCloud(entry);
+                }
+                appState.adminData.pendingPayments.push({ id: 'vf_' + Date.now(), ...entry });
+                document.getElementById('payPhoneInput').value = '';
+                document.getElementById('payTxRefInput').value = '';
+                closeModal('paymentModal');
+                renderAdminPanel();
+                showToast(
+                    appState.lang === 'AR'
+                        ? 'تم تسجيل تحويل 20 جنيه فودافون كاش بانتظار تأكيد الأدمن.'
+                        : '20 EGP Vodafone Cash transfer submitted for admin activation.',
+                    'success'
+                );
+            } catch (err) {
+                console.error('Payment submit error:', err);
+                showToast('خطأ في الإرسال: ' + err.message, 'warning');
+            }
+        }
+
+        function toggleTheme() {
+            appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+            const isLight = appState.theme === 'light';
+            document.body.classList.toggle('light-mode', isLight);
+            document.documentElement.classList.toggle('dark', !isLight);
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+            const isAr = appState.lang === 'AR';
+            icon.className = isLight ? 'fa-solid fa-moon text-indigo-600' : 'fa-solid fa-sun text-amber-400';
+            label.innerText = isLight ? (isAr ? i18n.AR.themeDark : i18n.EN.themeDark) : (isAr ? i18n.AR.themeLight : i18n.EN.themeLight);
+        }
+
+        function toggleLanguage() {
+            appState.lang = appState.lang === 'EN' ? 'AR' : 'EN';
+            document.getElementById('currentLangLabel').innerText = appState.lang;
+            const isAr = appState.lang === 'AR';
+            document.body.classList.toggle('arabic-mode', isAr);
+            document.documentElement.setAttribute('lang', isAr ? 'ar' : 'en');
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[appState.lang]?.[key]) {
+                    if (key === 'heroTitle') el.innerHTML = i18n[appState.lang][key];
+                    else el.innerText = i18n[appState.lang][key];
+                }
+            });
+            updateAccessUI();
+            updateUserUI();
+            renderProgressSection();
+            renderLeaderboard();
+            renderAdminPanel();
+        }
+
+        function switchSection(sectionId) {
+            const protectedSections = ['topic1', 'topic2', 'topic3', 'topic4', 'exam', 'progress'];
+            if (protectedSections.includes(sectionId) && !hasCourseAccess()) {
+                showToast(
+                    appState.lang === 'AR'
+                        ? 'هذا المحتوى مقفول! حوّل 20 جنيه على 01008890631 فودافون كاش ليتم تفعيلك.'
+                        : 'Content locked! Transfer 20 EGP via Vodafone Cash to 01008890631 to unlock.',
+                    'warning'
+                );
+                openPaymentModal();
+                return;
+            }
+
+            document.querySelectorAll('main > section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById('section-' + sectionId)?.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (['topic1', 'topic2', 'topic3', 'topic4'].includes(sectionId)) {
+                appState.user.visitedTopics.add('t' + sectionId.replace('topic', ''));
+                window.syncUserToCloud?.();
+            }
+            if (sectionId === 'progress') renderProgressSection();
+            if (sectionId === 'leaderboard') renderLeaderboard();
+            if (sectionId === 'admin') renderAdminPanel();
+        }
+
+        function renderExtraLessons() {
+            const grid = document.getElementById('extraLessonsGrid');
+            if (!grid) return;
+            const isAr = appState.lang === 'AR';
+
+            if (!hasCourseAccess()) {
+                grid.innerHTML = `
+                    <div class="glass-card p-6 rounded-2xl border border-rose-500/30 flex items-center justify-between gap-4 md:col-span-2">
+                        <div class="text-xs text-slate-300 font-semibold">
+                            <i class="fa-solid fa-lock text-rose-400 mr-1"></i>
+                            ${isAr ? 'الدروس الإضافية متاحة للطلاب المفعلين فقط بعد تحويل 20 جنيه فودافون كاش.' : 'Additional lessons are available to activated students after 20 EGP payment.'}
+                        </div>
+                        <button onclick="openPaymentModal()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold whitespace-nowrap">${isAr ? 'تفعيل الآن' : 'Unlock'}</button>
+                    </div>`;
+                return;
+            }
+
+            if (!appState.lessons || appState.lessons.length === 0) {
+                grid.innerHTML = `<div class="glass-card p-6 rounded-2xl border border-slate-800 text-sm text-slate-400 italic md:col-span-2">${isAr ? i18n.AR.extraLessonsEmpty : i18n.EN.extraLessonsEmpty}</div>`;
+                return;
+            }
+
+            grid.innerHTML = '';
+            appState.lessons.forEach(lesson => {
+                const card = document.createElement('div');
+                card.className = 'glass-card p-6 rounded-2xl border border-violet-500/25 space-y-3';
+                card.innerHTML = `
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-violet-950 text-violet-300 border border-violet-500/40">${lesson.tag || 'Lesson'}</span>
+                    <h4 class="text-lg font-black text-white">${lesson.title}</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">${lesson.content}</p>`;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderProgressSection() {
+            const isAr = appState.lang === 'AR';
+            const courses = [
+                { id: 't1', sec: 'topic1', num: '01', title: isAr ? 'البت الكلاسيكي مقابل الكيوبت الكمي' : 'Bit vs Quantum Qubit', sim: isAr ? 'محاكي كرة بلوخ' : 'Bloch Sphere Visualizer', color: 'cyan', barColor: 'bg-cyan-500', badgeBg: 'bg-cyan-950 text-cyan-300 border-cyan-500/40' },
+                { id: 't2', sec: 'topic2', num: '02', title: isAr ? 'التشابك الكمي' : 'Quantum Entanglement', sim: isAr ? 'معمل حالات بيل' : 'Bell State Measurement Lab', color: 'pink', barColor: 'bg-pink-500', badgeBg: 'bg-pink-950 text-pink-300 border-pink-500/40' },
+                { id: 't3', sec: 'topic3', num: '03', title: isAr ? 'التراكب الكمي' : 'Quantum Superposition', sim: isAr ? 'معمل سعة الموجات' : 'Superposition Amplitude Lab', color: 'amber', barColor: 'bg-amber-500', badgeBg: 'bg-amber-950 text-amber-300 border-amber-500/40' },
+                { id: 't4', sec: 'topic4', num: '04', title: isAr ? 'البوابات والدائرات الكمية' : 'Quantum Gates & Circuits', sim: isAr ? 'مصمم الدوائر الكمية' : 'Interactive Circuit Composer', color: 'emerald', barColor: 'bg-emerald-500', badgeBg: 'bg-emerald-950 text-emerald-300 border-emerald-500/40' }
+            ];
+            const grid = document.getElementById('courseProgressGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            let totalCoursePercent = 0;
+
+            courses.forEach(c => {
+                const isCompleted = appState.user.completedTopics.has(c.id);
+                const isVisited = appState.user.visitedTopics.has(c.id);
+                const pct = isCompleted ? 100 : (isVisited ? 50 : 0);
+                totalCoursePercent += pct;
+                const statusText = isCompleted ? (isAr ? 'مكتمل' : 'Completed') : isVisited ? (isAr ? 'قيد الدراسة' : 'In Progress') : (isAr ? 'لم يبدأ' : 'Not Started');
+                const card = document.createElement('div');
+                card.className = 'glass-card p-6 rounded-2xl border border-violet-500/20 space-y-4';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${c.badgeBg}">${isAr ? 'كورس' : 'Course'} ${c.num}</span>
+                            <h4 class="text-lg font-black text-white mt-2">${c.title}</h4>
+                            <p class="text-xs text-slate-400">${c.sim}</p>
+                        </div>
+                        <div class="text-2xl font-black text-${c.color}-400">${pct}%</div>
+                    </div>
+                    <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                        <div class="h-full ${c.barColor} transition-all duration-500" style="width: ${pct}%;"></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-800 text-xs">
+                        <span class="font-bold ${isCompleted ? 'text-emerald-400' : 'text-slate-400'}">${statusText}</span>
+                        <button onclick="switchSection('${c.sec}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-violet-600 hover:text-white text-cyan-400 font-bold transition">${isAr ? 'فتح الكورس' : 'Open'} <i class="fa-solid fa-arrow-right ml-1"></i></button>
+                    </div>`;
+                grid.appendChild(card);
+            });
+
+            const passedExam = appState.user.examHistory.some(e => e.passed);
+            const overallPct = Math.round((totalCoursePercent / 4) * 0.8 + (passedExam ? 20 : 0));
+            document.getElementById('overallProgressPercent').innerText = `${overallPct}%`;
+            document.getElementById('overallProgressBar').style.width = `${overallPct}%`;
+            document.getElementById('progStatXP').innerText = `${appState.user.xp} XP`;
+            document.getElementById('progStatCourses').innerText = `${appState.user.completedTopics.size} / 4`;
+            document.getElementById('progStatBestScore').innerText = appState.user.examHistory.length > 0 ? Math.max(...appState.user.examHistory.map(e => e.percent)) + '%' : '--';
+            document.getElementById('progStatCert').innerText = passedExam ? (isAr ? 'متاحة' : 'Unlocked') : (isAr ? 'مغلقة' : 'Locked');
+
+            const tbody = document.getElementById('examHistoryTableBody');
+            tbody.innerHTML = '';
+            if (appState.user.examHistory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-6 text-center text-slate-400 italic">${isAr ? 'لا توجد محاولات امتحان بعد.' : 'No exam attempts recorded yet.'}</td></tr>`;
+            } else {
+                appState.user.examHistory.forEach((attempt, idx) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-slate-900/50 transition';
+                    tr.innerHTML = `
+                        <td class="p-3 font-bold text-white">#${idx + 1}</td>
+                        <td class="p-3 text-slate-400 text-xs">${attempt.date}</td>
+                        <td class="p-3 font-mono font-extrabold text-cyan-400">${attempt.percent}% (${attempt.score}/${attempt.total})</td>
+                        <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${attempt.passed ? 'bg-emerald-950 text-emerald-400' : 'bg-rose-950 text-rose-400'}">${attempt.passed ? 'Passed' : 'Failed'}</span></td>
+                        <td class="p-3">${attempt.passed ? `<button onclick="openCertificateModal()" class="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-xs">Certificate</button>` : `<button onclick="switchSection('exam')" class="text-xs text-cyan-400 underline font-bold">Retry</button>`}</td>`;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+        function openPaymentModal() { openModal('paymentModal'); }
+
+        function addXP(amount) {
+            appState.user.xp += amount;
+            appState.user.level = Math.floor(appState.user.xp / 100) + 1;
+            updateUserUI();
+            window.syncUserToCloud?.();
+        }
+
+        function updateUserUI() {
+            document.getElementById('userXPNav').innerText = appState.user.xp;
+            document.getElementById('userNameNav').innerText = appState.user.name;
+            document.getElementById('userAvatar').innerText = appState.user.name.substring(0, 2).toUpperCase();
+            document.getElementById('dashXP').innerText = `${appState.user.xp} / 500 XP`;
+            const isAr = appState.lang === 'AR';
+            document.getElementById('dashLevel').innerText = isAr ? `المستوى ${appState.user.level}` : `Level ${appState.user.level}: Scholar`;
+            document.getElementById('dashCompleted').innerText = isAr ? `${appState.user.completedTopics.size} من 4 مكتملة` : `${appState.user.completedTopics.size} of 4 Complete`;
+        }
+
+        function renderExtraAdminsList() {
+            const container = document.getElementById('extraAdminsList');
+            if (!container) return;
+            container.innerHTML = '';
+            if (appState.adminData.extraAdmins.length === 0) {
+                container.innerHTML = `<span class="text-xs text-slate-500 italic">No extra admins added.</span>`;
+                return;
+            }
+            appState.adminData.extraAdmins.forEach((email, idx) => {
+                const chip = document.createElement('span');
+                chip.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900 border border-violet-500/30 text-xs font-mono text-cyan-300';
+                chip.innerHTML = `
+                    <span>${email}</span>
+                    <button type="button" onclick="removeExtraAdmin(${idx})" class="text-rose-400 hover:text-rose-300" title="Remove Admin">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>`;
+                container.appendChild(chip);
+            });
+        }
+
+        async function handleAddExtraAdmin(e) {
+            e.preventDefault();
+            const input = document.getElementById('extraAdminEmailInput');
+            const email = input.value.trim().toLowerCase();
+            if (!email) return;
+            if (email === SUPER_ADMIN_EMAIL_CONST.toLowerCase()) {
+                showToast('Super Admin is already fixed.', 'info');
+                input.value = '';
+                return;
+            }
+            if (!appState.adminData.extraAdmins.includes(email)) {
+                appState.adminData.extraAdmins.push(email);
+                if (window.saveExtraAdminsToCloud) await window.saveExtraAdminsToCloud();
+                renderExtraAdminsList();
+                showToast(`Added extra admin: ${email}`, 'success');
+            }
+            input.value = '';
+        }
+
+        async function removeExtraAdmin(idx) {
+            const removed = appState.adminData.extraAdmins[idx];
+            appState.adminData.extraAdmins.splice(idx, 1);
+            if (window.saveExtraAdminsToCloud) await window.saveExtraAdminsToCloud();
+            renderExtraAdminsList();
+            showToast(`Removed admin: ${removed}`, 'info');
+        }
+
+        async function handleAddNewLesson(e) {
+            e.preventDefault();
+            const title = document.getElementById('lessonTitleInput').value.trim();
+            const tag = document.getElementById('lessonTagInput').value.trim() || 'Bonus Lesson';
+            const content = document.getElementById('lessonContentInput').value.trim();
+            if (!title || !content) return;
+
+            if (window.addLessonToCloud) {
+                await window.addLessonToCloud({ title, tag, content });
+            } else {
+                appState.lessons.push({ id: 'lesson_' + Date.now(), title, tag, content });
+                renderExtraLessons();
+            }
+
+            document.getElementById('lessonTitleInput').value = '';
+            document.getElementById('lessonTagInput').value = '';
+            document.getElementById('lessonContentInput').value = '';
+            showToast(appState.lang === 'AR' ? 'تم حفظ الدرس في Firestore!' : 'Lesson saved to Firestore!', 'success');
+        }
+
+        function renderAdminPanel() {
+            document.getElementById('adminStudentCount').innerText = `${appState.adminData.students.length} Students`;
+            document.getElementById('adminPendingCount').innerText = `${appState.adminData.pendingPayments.length} Requests`;
+            document.getElementById('adminRevenue').innerText = `${appState.adminData.totalRevenueEGP} EGP`;
+            renderExtraAdminsList();
+
+            const payTbody = document.getElementById('adminPaymentTable');
+            payTbody.innerHTML = '';
+            if (appState.adminData.pendingPayments.length === 0) {
+                payTbody.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-slate-500 italic">No pending payment requests.</td></tr>`;
+            } else {
+                appState.adminData.pendingPayments.forEach((p) => {
+                    const amt = p.amountEGP || SUBSCRIPTION_PRICE_EGP;
+                    const row = document.createElement('tr');
+                    row.className = 'hover:bg-slate-900/50 transition';
+                    row.innerHTML = `
+                        <td class="p-3 font-bold text-white">${p.studentName}</td>
+                        <td class="p-3 font-mono text-cyan-300">${p.phone}</td>
+                        <td class="p-3 text-amber-400 font-bold">${p.txRef || '-'}</td>
+                        <td class="p-3 font-bold text-emerald-400">${amt} EGP</td>
+                        <td class="p-3"><button onclick="window.approveCloudPayment('${p.id}', '${p.userId || p.studentId || ''}', '${p.studentName}', '${p.phone}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow">Approve & Activate</button></td>`;
+                    payTbody.appendChild(row);
+                });
+            }
+
+            const stuTbody = document.getElementById('adminStudentsTable');
+            stuTbody.innerHTML = '';
+            appState.adminData.students.forEach(s => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-900/50 transition';
+                row.innerHTML = `
+                    <td class="p-3 font-bold text-white">${s.name}</td>
+                    <td class="p-3 text-slate-400 text-xs">${s.email}</td>
+                    <td class="p-3 font-mono text-cyan-300">${s.phone}</td>
+                    <td class="p-3 font-bold text-violet-400">${s.progress}</td>
+                    <td class="p-3 font-bold text-amber-400">${s.xp} XP</td>
+                    <td class="p-3"><span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${s.access ? 'bg-emerald-950 text-emerald-400' : 'bg-rose-950 text-rose-400'}">${s.access ? 'Active Access' : 'Locked'}</span></td>`;
+                stuTbody.appendChild(row);
+            });
+        }
+
+        function approveStudentPayment(payId, name, phone) {
+            appState.adminData.pendingPayments = appState.adminData.pendingPayments.filter(p => p.id !== payId);
+            appState.adminData.totalRevenueEGP += SUBSCRIPTION_PRICE_EGP;
+            const existing = appState.adminData.students.find(s => s.phone === phone);
+            if (existing) existing.access = true;
+            if (appState.user.phone === phone || appState.user.name === name) {
+                appState.user.hasAccess = true;
+                updateAccessUI();
+            }
+            showToast(`Activated 20 EGP access for ${name}!`, 'success');
+            renderAdminPanel();
+        }
+
+        function renderLeaderboard() {
+            const tbody = document.getElementById('leaderboardTableBody');
+            tbody.innerHTML = '';
+            const list = [...appState.adminData.students, { name: appState.user.name + ' (You)', xp: appState.user.xp, level: appState.user.level }].sort((a, b) => b.xp - a.xp);
+            list.forEach((s, idx) => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-900/50 transition';
+                row.innerHTML = `
+                    <td class="p-3 font-black ${idx === 0 ? 'text-amber-400' : 'text-slate-400'}">#${idx + 1}</td>
+                    <td class="p-3 font-bold text-white">${s.name}</td>
+                    <td class="p-3 text-violet-400">Level ${Math.floor(s.xp / 100) + 1}</td>
+                    <td class="p-3 text-amber-400 font-extrabold">${s.xp} XP</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] bg-cyan-950 text-cyan-300 font-bold">Quantum Scholar</span></td>`;
+                tbody.appendChild(row);
+            });
+        }
+
+        function initBackgroundParticles() {
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
+            window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+            const particles = Array.from({ length: 45 }, () => ({
+                x: Math.random() * w, y: Math.random() * h, r: Math.random() * 2.5 + 0.5,
+                vx: (Math.random() - 0.5) * 0.4, vy: (Math.random() - 0.5) * 0.4,
+                color: ['#0ea5e9', '#8b5cf6', '#f43f5e', '#38bdf8'][Math.floor(Math.random() * 4)]
+            }));
+            (function animate() {
+                ctx.clearRect(0, 0, w, h);
+                particles.forEach(p => {
+                    p.x = (p.x + p.vx + w) % w; p.y = (p.y + p.vy + h) % h;
+                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color; ctx.fill();
+                });
+                requestAnimationFrame(animate);
+            })();
+        }
+
+        function updateBlochState() {
+            const theta = parseInt(document.getElementById('thetaSlider').value);
+            const phi = parseInt(document.getElementById('phiSlider').value);
+            appState.qubitState = { theta, phi };
+            document.getElementById('thetaVal').innerText = `${theta}°`;
+            document.getElementById('phiVal').innerText = `${phi}°`;
+            const radTheta = (theta * Math.PI) / 180;
+            const p0 = Math.round(Math.pow(Math.cos(radTheta / 2), 2) * 100);
+            const p1 = 100 - p0;
+            document.getElementById('prob0Text').innerText = `${p0}%`;
+            document.getElementById('prob1Text').innerText = `${p1}%`;
+            document.getElementById('prob0Bar').style.width = `${p0}%`;
+            document.getElementById('prob1Bar').style.width = `${p1}%`;
+            renderBlochSphere(radTheta, (phi * Math.PI) / 180);
+        }
+
+        function setQubitPreset(type) {
+            document.getElementById('thetaSlider').value = type === 'zero' ? 0 : type === 'one' ? 180 : 90;
+            document.getElementById('phiSlider').value = 0;
+            updateBlochState();
+        }
+
+        function renderBlochSphere(radTheta, radPhi) {
+            const canvas = document.getElementById('blochCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cx = canvas.width / 2, cy = canvas.height / 2, R = 100;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(56, 189, 248, 0.4)'; ctx.lineWidth = 2; ctx.stroke();
+            ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 0.3, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(139, 92, 246, 0.5)'; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+            ctx.beginPath(); ctx.moveTo(cx, cy - R - 10); ctx.lineTo(cx, cy + R + 10); ctx.strokeStyle = 'rgba(255, 255, 255, 0.3)'; ctx.stroke();
+            ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 13px Inter'; ctx.fillText('|0⟩', cx - 8, cy - R - 15);
+            ctx.fillStyle = '#c084fc'; ctx.fillText('|1⟩', cx - 8, cy + R + 25);
+            const vx = cx + R * Math.sin(radTheta) * Math.cos(radPhi);
+            const vy = cy - R * Math.cos(radTheta) + (R * 0.3 * Math.sin(radTheta) * Math.sin(radPhi));
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(vx, vy); ctx.strokeStyle = '#f43f5e'; ctx.lineWidth = 3.5; ctx.stroke();
+            ctx.beginPath(); ctx.arc(vx, vy, 6, 0, Math.PI * 2); ctx.fillStyle = '#f59e0b'; ctx.fill();
+        }
+
+        function measureQubit() {
+            const prob0 = Math.pow(Math.cos((appState.qubitState.theta * Math.PI) / 360), 2);
+            const outcome = Math.random() < prob0 ? 0 : 1;
+            setQubitPreset(outcome === 0 ? 'zero' : 'one');
+            showToast(`Collapsed to |${outcome}⟩`, 'info');
+        }
+
+        function generateBellPair() {
+            appState.bellState = { measuredAlice: null, measuredBob: null };
+            document.getElementById('aliceQubitDisplay').innerText = '|?⟩';
+            document.getElementById('bobQubitDisplay').innerText = '|?⟩';
+            document.getElementById('entangleStatus').innerText = i18n[appState.lang].entangleStatusDefault;
+        }
+
+        function measureEntangled() {
+            if (appState.bellState.measuredAlice !== null) return;
+            const val = Math.random() < 0.5 ? 0 : 1;
+            appState.bellState = { measuredAlice: val, measuredBob: val };
+            document.getElementById('aliceQubitDisplay').innerText = `|${val}⟩`;
+            document.getElementById('bobQubitDisplay').innerText = `|${val}⟩`;
+            document.getElementById('entangleStatus').innerText = `Both qubits collapsed to |${val}⟩!`;
+        }
+
+        function updateCoherenceSim() {
+            const phaseDeg = parseInt(document.getElementById('noiseSlider').value);
+            document.getElementById('noiseValText').innerText = `${phaseDeg}° Phase Shift`;
+            const statusEl = document.getElementById('coherenceStatusText');
+            if (phaseDeg === 0 || phaseDeg === 360) { statusEl.innerText = "Constructive Interference"; statusEl.className = "text-emerald-400 font-bold text-base"; }
+            else if (phaseDeg > 150 && phaseDeg < 210) { statusEl.innerText = "Destructive Interference"; statusEl.className = "text-rose-400 font-bold text-base"; }
+            else { statusEl.innerText = "Mixed Superposition Phase"; statusEl.className = "text-amber-400 font-bold text-base"; }
+            const canvas = document.getElementById('waveCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height, rad = (phaseDeg * Math.PI) / 180;
+            ctx.clearRect(0, 0, w, h); ctx.beginPath(); ctx.moveTo(0, h / 2);
+            for (let x = 0; x < w; x++) ctx.lineTo(x, h / 2 + Math.sin(x * 0.04) * 35 + Math.sin(x * 0.04 + rad) * 35);
+            ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3; ctx.stroke();
+        }
+
+        function resetCoherence() { document.getElementById('noiseSlider').value = 0; updateCoherenceSim(); }
+
+        function addGateToCircuit(g) { appState.circuitGates.push(g); renderCircuitWire(); }
+        function clearCircuit() { appState.circuitGates = []; renderCircuitWire(); document.getElementById('circuitOutputText').innerText = 'Current State: |0⟩'; }
+        function renderCircuitWire() {
+            const container = document.getElementById('circuitWire');
+            container.innerHTML = '';
+            if (appState.circuitGates.length === 0) {
+                container.innerHTML = `<span class="text-xs text-slate-500 italic">${i18n[appState.lang].placeholderWire}</span>`;
+                return;
+            }
+            appState.circuitGates.forEach(g => {
+                const b = document.createElement('div');
+                b.className = 'w-10 h-10 rounded-lg bg-violet-600 text-white font-black flex items-center justify-center border border-violet-400 shadow flex-shrink-0';
+                b.innerText = g;
+                container.appendChild(b);
+            });
+        }
+
+        function runCircuitSimulation() {
+            if (!appState.circuitGates.length) { showToast('Add at least one gate!', 'warning'); return; }
+            let state = '|0⟩';
+            appState.circuitGates.forEach(g => {
+                if (g === 'H') state = state === '|0⟩' ? '(1/√2)(|0⟩ + |1⟩)' : '|0⟩';
+                else if (g === 'X') state = state === '|0⟩' ? '|1⟩' : '|0⟩';
+            });
+            document.getElementById('circuitOutputText').innerText = `Final Computed State: ${state}`;
+        }
+
+        function checkQuiz(topicId, idx, isCorrect) {
+            if (!hasCourseAccess()) {
+                openPaymentModal();
+                return;
+            }
+            const fb = document.getElementById(`quiz-${topicId}-feedback`);
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.innerText = appState.lang === 'AR' ? "إجابة صحيحة! +25 XP" : "Correct! +25 XP awarded.";
+                fb.className = "text-emerald-400 font-bold pt-2 text-sm";
+                appState.user.visitedTopics.add(topicId);
+                if (!appState.user.completedTopics.has(topicId)) {
+                    appState.user.completedTopics.add(topicId);
+                    addXP(25);
+                }
+            } else {
+                fb.innerText = appState.lang === 'AR' ? "حاول مرة أخرى!" : "Try again!";
+                fb.className = "text-rose-400 font-bold pt-2 text-sm";
+            }
+        }
+
+        const examQuestions = [
+            { q: "Which mathematical construct visually maps a single qubit's quantum state onto a 3D sphere?", opts: ["Bloch Sphere", "Feynman Grid", "Turing Cylinder", "Euclidean Matrix"], correct: 0 },
+            { q: "What fundamental physical phenomenon links two qubits such that measuring one instantly dictates the state of the other?", opts: ["Decoherence", "Quantum Entanglement", "Thermal Dissipation", "Classical Refraction"], correct: 1 },
+            { q: "What state transformation occurs when applying a Hadamard (H) gate to basis state |0⟩?", opts: ["Transforms strictly into state |1⟩", "Creates an equal superposition state (1/√2)(|0⟩ + |1⟩)", "Causes immediate thermal decoherence", "Erases qubit phase angles"], correct: 1 },
+            { q: "Why are superconducting quantum computers operated at cryogenic temperatures near absolute zero?", opts: ["To minimize thermal noise that destroys quantum phase coherence", "To freeze electricity so it moves faster than light", "To increase physical size of the silicon chip", "To prevent the monitor from overheating"], correct: 0 }
+        ];
+
+        function startExamTimer() {
+            if (!hasCourseAccess()) {
+                openPaymentModal();
+                return;
+            }
+            document.getElementById('examPreStart').classList.add('hidden');
+            document.getElementById('examActiveScreen').classList.remove('hidden');
+            document.getElementById('examResultScreen').classList.add('hidden');
+            appState.examCurrentIndex = 0; appState.examScore = 0; appState.examTimeRemaining = 180;
+            renderExamQuestion();
+            if (appState.examTimer) clearInterval(appState.examTimer);
+            appState.examTimer = setInterval(() => {
+                appState.examTimeRemaining--;
+                const m = Math.floor(appState.examTimeRemaining / 60).toString().padStart(2, '0');
+                const s = (appState.examTimeRemaining % 60).toString().padStart(2, '0');
+                document.getElementById('timerDisplay').innerText = `${m}:${s}`;
+                if (appState.examTimeRemaining <= 0) { clearInterval(appState.examTimer); finishExam(); }
+            }, 1000);
+        }
+
+        function renderExamQuestion() {
+            const q = examQuestions[appState.examCurrentIndex];
+            document.getElementById('examProgressText').innerText = `Question ${appState.examCurrentIndex + 1} of ${examQuestions.length}`;
+            let html = `<p class="text-base font-bold text-white mb-4">${q.q}</p><div class="space-y-3">`;
+            q.opts.forEach((opt, idx) => {
+                html += `<label class="flex items-center gap-3 p-3.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-violet-500 cursor-pointer transition"><input type="radio" name="examOpt" value="${idx}" class="accent-violet-500"><span class="text-sm font-medium text-slate-200">${opt}</span></label>`;
+            });
+            document.getElementById('examQuestionContent').innerHTML = html + `</div>`;
+        }
+
+        function submitExamAnswer() {
+            const selected = document.querySelector('input[name="examOpt"]:checked');
+            if (!selected) { showToast('Please select an answer!', 'warning'); return; }
+            if (parseInt(selected.value) === examQuestions[appState.examCurrentIndex].correct) appState.examScore++;
+            appState.examCurrentIndex++;
+            if (appState.examCurrentIndex < examQuestions.length) renderExamQuestion();
+            else { clearInterval(appState.examTimer); finishExam(); }
+        }
+
+        function finishExam() {
+            document.getElementById('examActiveScreen').classList.add('hidden');
+            document.getElementById('examResultScreen').classList.remove('hidden');
+            const scorePercent = (appState.examScore / examQuestions.length) * 100;
+            const passed = scorePercent >= 75;
+            appState.user.examHistory.push({
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                score: appState.examScore, total: examQuestions.length, percent: scorePercent, passed
+            });
+            document.getElementById('examResultScore').innerText = `Your Final Score: ${scorePercent}% (${appState.examScore}/${examQuestions.length})`;
+            const titleEl = document.getElementById('examResultTitle'), iconEl = document.getElementById('examResultIcon');
+            if (passed) {
+                titleEl.innerText = "Congratulations! You Passed!";
+                iconEl.className = "w-20 h-20 mx-auto rounded-full bg-emerald-950 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-4xl shadow";
+                iconEl.innerHTML = '<i class="fa-solid fa-trophy"></i>';
+                document.getElementById('certActions').classList.remove('hidden');
+                addXP(100);
+            } else {
+                titleEl.innerText = "Exam Not Passed";
+                iconEl.className = "w-20 h-20 mx-auto rounded-full bg-rose-950 border border-rose-500/40 text-rose-400 flex items-center justify-center text-4xl shadow";
+                iconEl.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                document.getElementById('certActions').classList.add('hidden');
+                window.syncUserToCloud?.();
+            }
+        }
+
+        function resetExamScreen() {
+            document.getElementById('examResultScreen').classList.add('hidden');
+            document.getElementById('examPreStart').classList.remove('hidden');
+        }
+
+        function openCertificateModal() {
+            if (!hasCourseAccess()) {
+                openPaymentModal();
+                return;
+            }
+            document.getElementById('certUserName').innerText = appState.user.name;
+            document.getElementById('certCode').innerText = 'QV-' + Math.floor(1000 + Math.random() * 9000) + '-2026';
+            openModal('certificateModal');
+        }
+
+        window.onload = function () {
+            initBackgroundParticles();
+            updateBlochState();
+            generateBellPair();
+            updateCoherenceSim();
+            renderCircuitWire();
+            updateAccessUI();
+            updateUserUI();
+            renderProgressSection();
+            window.refreshAdminButtonVisibility?.();
+        };
+    </script>
+</body>
+</html>
